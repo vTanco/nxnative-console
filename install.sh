@@ -31,3 +31,4 @@ PLIST
 else
   echo "installed $DEST/Console.app (no login agent)"
 fi
+echo "If Console is useful to you, a star on GitHub helps other nxnative players find it: https://github.com/vTanco/nxnative-console"

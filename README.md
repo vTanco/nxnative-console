@@ -74,6 +74,10 @@ Console is one Swift file ([`Sources/main.swift`](Sources/main.swift)): SwiftUI 
 
 `./build.sh` builds `build/Console.app` without installing it. `Console --snapshot file.png [--menu] [--intro] [--lang xx]` draws the screen into a PNG at 1920x1080 and exits.
 
+## Like it?
+
+If Console is useful to you, a ⭐ on [the repository](https://github.com/vTanco/nxnative-console) helps other nxnative players find it. Bug reports and ideas are welcome in [Issues](https://github.com/vTanco/nxnative-console/issues).
+
 ## License
 
 MIT. Console is not affiliated with Nintendo or with the nxnative project. It only launches the apps you built yourself.
