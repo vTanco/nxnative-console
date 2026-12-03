@@ -10,6 +10,9 @@
 - **Comes up when a controller connects.** It waits in the background from login and opens full screen when you turn on a Bluetooth or USB controller. With a TV or monitor plugged in, it opens on that screen, not on the Mac's own.
 - **Starts the game straight away.** A opens the selected game with the settings you saved in its launcher, without showing the settings window. When the game ends, you are back on the home screen.
 - **Goes back home from a game.** Hold HOME for about a second in a game to quit it and come back. After you exit to the desktop, a press of HOME or OPTIONS (+) brings Console back.
+- **Game settings with the controller.** Press X on a game for its launch settings (frame rate, console mode, language, display mode, rumble, upscaling and the rest its settings window offers) and change them with ◀ ▶. They are saved where the game's own settings window keeps them, so both always agree.
+- **Players.** Four players, each with their own saves: press Share / View / − (or choose **Change player** in the options) and pick who is playing. Player 1 plays with the game's usual save, the one a start from Finder uses; players 2 to 4 get their own.
+- **Time played and the controller's battery.** The selected game shows how long it has been played (started from Console or from Finder), and the top bar shows the controller's battery next to the Mac's.
 - **Mods and cheats from the couch.** Press Y on a game to see its mods and cheats and switch each one on or off with A. Console writes what nxnative reads at the game's next start, so the change applies the next time you play.
 - **Turns the controller off.** Choose **Turn off the controller and exit** (or put the Mac to sleep from the options) and the Bluetooth controller goes to sleep.
 - **Sound where you want it.** When Console comes up with a TV plugged in (HDMI, or DisplayPort through a USB-C dock), the TV becomes the Mac's sound output. Some docks pass no sound to the TV, and macOS often moves the output to the TV by itself: `defaults write io.github.vtanco.console audioOutput -string mac` keeps it on the Mac's own speakers instead, and `off` leaves it as it is.
@@ -20,6 +23,10 @@
 | Opening | Options |
 |---|---|
 | ![Opening](docs/opening.png) | ![Options](docs/options.png) |
+
+| Game settings | Players |
+|---|---|
+| ![Game settings](docs/settings.png) | ![Players](docs/players.png) |
 
 ![Mods and cheats](docs/addons.png)
 
@@ -48,16 +55,18 @@ To update, run `git pull` and `./install.sh` again. To remove it, run `./uninsta
 |---|---|---|
 | D-pad or left stick | ← → | Choose a game |
 | A | Return | Play |
+| X (□ on PlayStation, Y on Nintendo) | X | Settings of the selected game; ◀ ▶ change one |
 | Y (△ on PlayStation, X on Nintendo) | Y | Mods and cheats of the selected game |
+| Share / View / − | P | Who is playing |
 | + (Menu / Options) | Tab | Options |
-| B | Esc | Close the options or the mods and cheats |
+| B | Esc | Close the options or a panel |
 | Hold HOME in a game | | Quit the game and come back |
 | HOME or OPTIONS (+), on the desktop | | Bring Console back |
 | | Esc on the home screen | Exit to the desktop |
 
 On Nintendo controllers, A is the right-hand button, as on the Switch; on others it is the bottom one. If they come out swapped, choose **Swap the A and B buttons** in the options.
 
-**Options:** play with the game's settings window, mods and cheats (to change resolution, frame rate and so on before playing), refresh the list, swap A and B, exit to the desktop, turn off the controller and exit, put the Mac to sleep (which turns the controller off too).
+**Options:** game settings, mods and cheats, change player, play with the game's settings window (to change resolution, frame rate and so on before playing), refresh the list, swap A and B, exit to the desktop, turn off the controller and exit, put the Mac to sleep (which turns the controller off too).
 
 Turning the controller off closes its Bluetooth connection, so the first time macOS asks to let Console use Bluetooth. A USB controller stays on.
 
@@ -67,6 +76,7 @@ Turning the controller off closes its Bluetooth connection, so the first time ma
 - **HOME opens Launchpad or the Games app?** macOS can keep the controller's HOME button for itself, and then no app sees it. Turn that off in System Settings › Game Controllers › your controller, so holding HOME in a game reaches Console. On the desktop, OPTIONS (+) brings Console back either way.
 - **Log.** `~/Library/Logs/Console/console.log` records controllers connecting and disconnecting and why Console came up or not.
 - **Quitting a game with HOME** is like pressing ⌘Q: progress the game has not saved is lost, as on a console.
+- **Players' saves.** Player *n* (2 to 4) saves in `~/Library/Application Support/nxnative/<title ID>/profiles/<n>/save`, which Console hands to the game as `DM_SAVE` when it starts it. Name the players with `defaults write io.github.vtanco.console playerNames -array "Ana" "Luis" "Marta" "Pablo"`. A game started from Finder always uses player 1's save.
 - **Mods and cheats, where they live.** Everything is in nxnative's folder for the game, `~/Library/Application Support/nxnative/<title ID>/`:
   - *Mods:* one folder per mod in `mods/`, each with its `romfs/` (and `exefs/`) inside, as mods come from GameBanana. A mod is on when its `romfs` folder is in the `DM_ROMFS_OVERLAY=` line of `env.txt` there. When two mods replace the same file the first one in that line wins; Console keeps each game's order, so a mod switched off and on again goes back to its place. A folder whose name starts with `00_` holds files several mods share (a merged size table or merged texts): it is not listed, and stays on, first, while any mod is on.
   - *Cheats:* `cheats/<build ID>.txt` in Atmosphère format (a `[Name]` line before each cheat), with the ones switched on in `<build ID>.enabled`, the same file nxnative's Cheats menu uses. Credits such as "(made by …)" are left out of the names on screen.

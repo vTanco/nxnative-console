@@ -28,27 +28,33 @@ let strings: [String: [String: String]] = [
     "en": ["noGames": "No games found in Applications", "connect": "Connect a controller", "play": "Play", "options": "Options",
            "homeHint": "Hold in a game: back here", "close": "B: close", "m0": "Play with the game's settings", "m1": "Refresh the list",
            "m2": "Swap the A and B buttons", "m3": "Exit to the desktop", "m4": "Put the Mac to sleep", "m5": "Turn off the controller and exit",
-           "m6": "Mods and cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "No mods or cheats for this game", "nextStart": "Changes apply the next time the game starts", "onOff": "A: on / off", "on": "On", "off": "Off", "saveFailed": "Could not save the change"],
+           "m6": "Mods and cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "No mods or cheats for this game", "nextStart": "Changes apply the next time the game starts", "onOff": "A: on / off", "on": "On", "off": "Off", "saveFailed": "Could not save the change",
+           "m7": "Game settings", "m8": "Change player", "player": "Player %d", "players": "Who is playing?", "minutes": "%d min played", "hours": "%d h %d min played", "basic": "Settings", "advanced": "More settings", "change": "◀ ▶: change", "choose": "◀ ▶ and A: choose", "noSettings": "This game has no settings to change here", "needs": "needs %@"],
     "es": ["noGames": "No hay juegos en Aplicaciones", "connect": "Conecta un mando", "play": "Jugar", "options": "Opciones",
            "homeHint": "Mantener en el juego: volver aquí", "close": "B: cerrar", "m0": "Jugar con los ajustes del juego", "m1": "Actualizar la lista",
            "m2": "Intercambiar los botones A y B", "m3": "Salir al escritorio", "m4": "Poner el Mac en reposo", "m5": "Apagar el mando y salir",
-           "m6": "Mods y trucos", "mods": "Mods", "cheats": "Trucos", "noAddons": "Este juego no tiene mods ni trucos", "nextStart": "Los cambios se aplican la próxima vez que abras el juego", "onOff": "A: activar / desactivar", "on": "Sí", "off": "No", "saveFailed": "No se pudo guardar el cambio"],
+           "m6": "Mods y trucos", "mods": "Mods", "cheats": "Trucos", "noAddons": "Este juego no tiene mods ni trucos", "nextStart": "Los cambios se aplican la próxima vez que abras el juego", "onOff": "A: activar / desactivar", "on": "Sí", "off": "No", "saveFailed": "No se pudo guardar el cambio",
+           "m7": "Ajustes del juego", "m8": "Cambiar de jugador", "player": "Jugador %d", "players": "¿Quién juega?", "minutes": "%d min jugados", "hours": "%d h %d min jugadas", "basic": "Ajustes", "advanced": "Más ajustes", "change": "◀ ▶: cambiar", "choose": "◀ ▶ y A: elegir", "noSettings": "Este juego no tiene ajustes que cambiar aquí", "needs": "necesita %@"],
     "fr": ["noGames": "Aucun jeu dans Applications", "connect": "Connectez une manette", "play": "Jouer", "options": "Options",
            "homeHint": "Maintenir en jeu : revenir ici", "close": "B : fermer", "m0": "Jouer avec les réglages du jeu", "m1": "Actualiser la liste",
            "m2": "Inverser les boutons A et B", "m3": "Quitter vers le bureau", "m4": "Suspendre le Mac", "m5": "Éteindre la manette et quitter",
-           "m6": "Mods et codes", "mods": "Mods", "cheats": "Codes", "noAddons": "Aucun mod ni code pour ce jeu", "nextStart": "Les changements s'appliquent au prochain lancement du jeu", "onOff": "A : activer / désactiver", "on": "Oui", "off": "Non", "saveFailed": "Impossible d'enregistrer le changement"],
+           "m6": "Mods et codes", "mods": "Mods", "cheats": "Codes", "noAddons": "Aucun mod ni code pour ce jeu", "nextStart": "Les changements s'appliquent au prochain lancement du jeu", "onOff": "A : activer / désactiver", "on": "Oui", "off": "Non", "saveFailed": "Impossible d'enregistrer le changement",
+           "m7": "Réglages du jeu", "m8": "Changer de joueur", "player": "Joueur %d", "players": "Qui joue ?", "minutes": "%d min de jeu", "hours": "%d h %d min de jeu", "basic": "Réglages", "advanced": "Plus de réglages", "change": "◀ ▶ : changer", "choose": "◀ ▶ et A : choisir", "noSettings": "Aucun réglage à changer ici pour ce jeu", "needs": "requiert %@"],
     "de": ["noGames": "Keine Spiele in Programme", "connect": "Controller verbinden", "play": "Spielen", "options": "Optionen",
            "homeHint": "Im Spiel halten: hierher zurück", "close": "B: schließen", "m0": "Mit den Spieleinstellungen spielen", "m1": "Liste aktualisieren",
            "m2": "Tasten A und B tauschen", "m3": "Zum Schreibtisch", "m4": "Mac in den Ruhezustand", "m5": "Controller ausschalten und beenden",
-           "m6": "Mods und Cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "Keine Mods oder Cheats für dieses Spiel", "nextStart": "Änderungen gelten beim nächsten Spielstart", "onOff": "A: ein / aus", "on": "Ein", "off": "Aus", "saveFailed": "Änderung konnte nicht gespeichert werden"],
+           "m6": "Mods und Cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "Keine Mods oder Cheats für dieses Spiel", "nextStart": "Änderungen gelten beim nächsten Spielstart", "onOff": "A: ein / aus", "on": "Ein", "off": "Aus", "saveFailed": "Änderung konnte nicht gespeichert werden",
+           "m7": "Spieleinstellungen", "m8": "Spieler wechseln", "player": "Spieler %d", "players": "Wer spielt?", "minutes": "%d Min. gespielt", "hours": "%d Std. %d Min. gespielt", "basic": "Einstellungen", "advanced": "Weitere Einstellungen", "change": "◀ ▶: ändern", "choose": "◀ ▶ und A: wählen", "noSettings": "Für dieses Spiel gibt es hier keine Einstellungen", "needs": "braucht %@"],
     "it": ["noGames": "Nessun gioco in Applicazioni", "connect": "Collega un controller", "play": "Gioca", "options": "Opzioni",
            "homeHint": "Tieni premuto nel gioco: torna qui", "close": "B: chiudi", "m0": "Gioca con le impostazioni del gioco", "m1": "Aggiorna l'elenco",
            "m2": "Scambia i pulsanti A e B", "m3": "Esci alla scrivania", "m4": "Metti il Mac in stop", "m5": "Spegni il controller ed esci",
-           "m6": "Mod e trucchi", "mods": "Mod", "cheats": "Trucchi", "noAddons": "Nessuna mod o trucco per questo gioco", "nextStart": "Le modifiche valgono dal prossimo avvio del gioco", "onOff": "A: attiva / disattiva", "on": "Sì", "off": "No", "saveFailed": "Impossibile salvare la modifica"],
+           "m6": "Mod e trucchi", "mods": "Mod", "cheats": "Trucchi", "noAddons": "Nessuna mod o trucco per questo gioco", "nextStart": "Le modifiche valgono dal prossimo avvio del gioco", "onOff": "A: attiva / disattiva", "on": "Sì", "off": "No", "saveFailed": "Impossibile salvare la modifica",
+           "m7": "Impostazioni del gioco", "m8": "Cambia giocatore", "player": "Giocatore %d", "players": "Chi gioca?", "minutes": "%d min di gioco", "hours": "%d h %d min di gioco", "basic": "Impostazioni", "advanced": "Altre impostazioni", "change": "◀ ▶: cambia", "choose": "◀ ▶ e A: scegli", "noSettings": "Nessuna impostazione da cambiare qui", "needs": "richiede %@"],
     "pt": ["noGames": "Nenhum jogo em Aplicativos", "connect": "Conecte um controle", "play": "Jogar", "options": "Opções",
            "homeHint": "Segure no jogo: voltar aqui", "close": "B: fechar", "m0": "Jogar com os ajustes do jogo", "m1": "Atualizar a lista",
            "m2": "Trocar os botões A e B", "m3": "Sair para a mesa", "m4": "Colocar o Mac em repouso", "m5": "Desligar o controle e sair",
-           "m6": "Mods e truques", "mods": "Mods", "cheats": "Truques", "noAddons": "Nenhum mod ou truque para este jogo", "nextStart": "As mudanças valem na próxima vez que o jogo abrir", "onOff": "A: ligar / desligar", "on": "Sim", "off": "Não", "saveFailed": "Não foi possível salvar a mudança"],
+           "m6": "Mods e truques", "mods": "Mods", "cheats": "Truques", "noAddons": "Nenhum mod ou truque para este jogo", "nextStart": "As mudanças valem na próxima vez que o jogo abrir", "onOff": "A: ligar / desligar", "on": "Sim", "off": "Não", "saveFailed": "Não foi possível salvar a mudança",
+           "m7": "Ajustes do jogo", "m8": "Trocar de jogador", "player": "Jogador %d", "players": "Quem vai jogar?", "minutes": "%d min jogados", "hours": "%d h %d min jogadas", "basic": "Ajustes", "advanced": "Mais ajustes", "change": "◀ ▶: mudar", "choose": "◀ ▶ e A: escolher", "noSettings": "Este jogo não tem ajustes para mudar aqui", "needs": "precisa de %@"],
 ]
 let lang: String = {
     let a = CommandLine.arguments
@@ -222,6 +228,110 @@ func tileImage(_ url: URL) -> NSImage {
     return NSImage(cgImage: cg, size: NSSize(width: 512, height: 512))
 }
 
+
+// MARK: game settings
+// The settings of a game's launch window, from its Resources/dm/launcher.json, kept where nxnative's launcher keeps them: the app's preferences
+// domain (its bundle ID), one string per setting under launcher.<VAR>, and only when it differs from the tested default (docs/frontends.md, Saved choices).
+struct Setting {
+    enum Kind { case choice, toggle, range }
+    let env: String, label: String, kind: Kind, basic: Bool, def: String
+    let options: [(String, String)]      // choice: (value, label); toggle: on and off
+    let min: Double, max: Double, step: Double, needs: String?
+    var value: String
+    var shown: String {
+        switch kind {
+        case .choice: return T(options.first { $0.0 == value }?.1 ?? value)
+        case .toggle: return value == options.first?.0 ? L("on") : L("off")
+        case .range: return value
+        }
+    }
+}
+
+// The labels of the launch window in the Mac's language, for the settings most games have; anything else stays as nxnative writes it
+let settingWords: [String: [String: String]] = [
+    "es": ["Frame rate": "Fotogramas por segundo", "Console mode": "Modo de la consola", "Docked": "Sobremesa", "Handheld": "Portátil", "Game language": "Idioma del juego",
+           "Display mode": "Pantalla", "Window": "Ventana", "Fullscreen": "Pantalla completa", "Game rumble": "Vibración", "Rumble strength": "Fuerza de la vibración",
+           "Render scale": "Escala de render", "Upscaling": "Escalado", "Standard": "Estándar", "Game's upscaler": "Escalado del juego", "Texture filtering": "Filtrado de texturas",
+           "Picture": "Imagen", "Fit": "Ajustar", "Fill": "Llenar", "Performance HUD": "Datos de rendimiento", "Dynamic resolution": "Resolución dinámica", "Microphone": "Micrófono",
+           "Spanish": "Español", "Latin American Spanish": "Español de Latinoamérica", "American English": "Inglés de EE. UU.", "British English": "Inglés británico",
+           "Japanese": "Japonés", "French": "Francés", "German": "Alemán", "Italian": "Italiano", "Portuguese": "Portugués", "Game": "Juego", "Off": "No", "On": "Sí"],
+    "fr": ["Frame rate": "Images par seconde", "Console mode": "Mode de la console", "Docked": "Station d'accueil", "Handheld": "Portable", "Game language": "Langue du jeu",
+           "Display mode": "Affichage", "Window": "Fenêtre", "Fullscreen": "Plein écran", "Game rumble": "Vibrations", "Render scale": "Échelle de rendu", "Spanish": "Espagnol", "French": "Français"],
+    "de": ["Frame rate": "Bildrate", "Console mode": "Konsolenmodus", "Docked": "TV-Modus", "Handheld": "Handheld", "Game language": "Spielsprache",
+           "Display mode": "Anzeige", "Window": "Fenster", "Fullscreen": "Vollbild", "Game rumble": "Vibration", "Render scale": "Renderskalierung", "German": "Deutsch"],
+    "it": ["Frame rate": "Fotogrammi al secondo", "Console mode": "Modalità console", "Docked": "TV", "Handheld": "Portatile", "Game language": "Lingua del gioco",
+           "Display mode": "Schermo", "Window": "Finestra", "Fullscreen": "Schermo intero", "Game rumble": "Vibrazione", "Italian": "Italiano"],
+    "pt": ["Frame rate": "Quadros por segundo", "Console mode": "Modo do console", "Docked": "Na base", "Handheld": "Portátil", "Game language": "Idioma do jogo",
+           "Display mode": "Tela", "Window": "Janela", "Fullscreen": "Tela cheia", "Game rumble": "Vibração", "Portuguese": "Português"],
+]
+func T(_ s: String) -> String { settingWords[lang]?[s] ?? s }
+
+struct GameSettings {
+    let domain: String
+    let url: URL
+    init?(_ g: Game) { guard g.id.hasPrefix(gamePrefix) else { return nil }; domain = g.id; url = g.url.appendingPathComponent("Contents/Resources/dm/launcher.json") }
+
+    func load() -> [Setting] {
+        guard let d = try? Data(contentsOf: url), let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let list = j["settings"] as? [[String: Any]] else { return [] }
+        CFPreferencesAppSynchronize(domain as CFString)
+        var out: [Setting] = []
+        for r in list {
+            guard let env = r["env"] as? String, let label = r["label"] as? String, let k = r["kind"] as? String else { continue }
+            let def = (r["default"] as? String) ?? "\(r["default"] ?? "")"
+            var kind = Setting.Kind.choice, opts: [(String, String)] = []
+            switch k {
+            case "choice": opts = ((r["options"] as? [[Any]]) ?? []).compactMap { o in o.count >= 2 ? ("\(o[0])", "\(o[1])") : nil }; if opts.isEmpty { continue }
+            case "toggle": kind = .toggle; opts = [("\(r["on"] ?? "1")", "On"), ("\(r["off"] ?? "0")", "Off")]
+            case "range": kind = .range
+            default: continue
+            }
+            let saved = CFPreferencesCopyAppValue(("launcher." + env) as CFString, domain as CFString)
+            var v = saved.map { "\($0)" } ?? def
+            if kind != .range, !opts.contains(where: { $0.0 == v }) { v = def }   // a value this build no longer offers: the launcher ignores it too
+            out.append(Setting(env: env, label: label, kind: kind, basic: (r["level"] as? String) == "basic", def: def, options: opts,
+                               min: (r["min"] as? Double) ?? 0, max: (r["max"] as? Double) ?? 1, step: (r["step"] as? Double) ?? 0.1, needs: r["needs"] as? String, value: v))
+        }
+        return out.filter(\.basic) + out.filter { !$0.basic }
+    }
+
+    // The next value one way (-1 / +1); written at once: removed when it is the default, as the launch window does
+    func step(_ s: inout Setting, _ dir: Int) {
+        switch s.kind {
+        case .choice, .toggle:
+            let i = s.options.firstIndex { $0.0 == s.value } ?? 0
+            s.value = s.options[(i + dir + s.options.count) % s.options.count].0
+        case .range:
+            let cur = Double(s.value) ?? s.min, n = Swift.min(Swift.max(cur + Double(dir) * s.step, s.min), s.max)
+            let decimals = s.step < 1 ? Swift.max(1, Int((-log10(s.step)).rounded(.up))) : 0
+            s.value = String(format: "%.\(decimals)f", n)
+        }
+        let isDefault = s.kind == .range ? Double(s.value) == Double(s.def) : s.value == s.def
+        CFPreferencesSetAppValue(("launcher." + s.env) as CFString, isDefault ? nil : s.value as CFString, domain as CFString)
+        CFPreferencesAppSynchronize(domain as CFString)
+    }
+}
+
+// MARK: players
+// Four players, each with their own saves: player 1 plays with the game's usual save (Application Support/nxnative/<title ID>/save, the one a start
+// from Finder uses), players 2 to 4 with profiles/<n>/save beside it, handed to the game's launcher as DM_SAVE in its launch environment.
+// Their names: defaults write io.github.vtanco.console playerNames -array "Ana" "Luis" "Marta" "Pablo"
+let playerColors: [Color] = [Color(red: 0.93, green: 0.25, blue: 0.25), Color(red: 0.2, green: 0.5, blue: 0.95), Color(red: 0.2, green: 0.75, blue: 0.4), Color(red: 0.98, green: 0.75, blue: 0.15)]
+let playerSymbols = ["star.fill", "moon.fill", "leaf.fill", "bolt.fill"]
+func playerName(_ i: Int) -> String {
+    let names = UserDefaults.standard.stringArray(forKey: "playerNames") ?? []
+    return i < names.count && !names[i].isEmpty ? names[i] : String(format: L("player"), i + 1)
+}
+func saveFolder(_ g: Game, player: Int) -> URL? {
+    guard player > 0, let t = titleID(g.id) else { return nil }
+    return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/nxnative/\(t)/profiles/\(player + 1)/save")
+}
+
+func playTimeText(_ secs: Double) -> String? {
+    let m = Int(secs / 60); guard m >= 1 else { return nil }
+    return m < 60 ? String(format: L("minutes"), m) : String(format: L("hours"), m / 60, m % 60)
+}
+
 final class Model: ObservableObject {
     @Published var games: [Game] = []
     @Published var sel = 0
@@ -239,7 +349,19 @@ final class Model: ObservableObject {
     @Published var addons: [Addon] = []
     @Published var addonsSel = 0
     @Published var addonsNote: String?
-    let menuItems = ["m0", "m6", "m1", "m2", "m3", "m5", "m4"].map { L($0) }   // the order on screen
+    @Published var settingsOpen = false   // the selected game's launch settings
+    @Published var settings: [Setting] = []
+    @Published var settingsSel = 0
+    @Published var playersOpen = false    // who is playing
+    @Published var playersSel = 0
+    @Published var player = UserDefaults.standard.integer(forKey: "player") { didSet { UserDefaults.standard.set(player, forKey: "player") } }
+    @Published var padBattery: Int?       // the controller's battery, when it reports one
+    @Published var padCharging = false
+    var playTime: [String: Double] {
+        get { UserDefaults.standard.dictionary(forKey: "playTime") as? [String: Double] ?? [:] }
+        set { UserDefaults.standard.set(newValue, forKey: "playTime") }
+    }
+    let menuItems = ["m7", "m6", "m8", "m0", "m1", "m2", "m3", "m5", "m4"].map { L($0) }   // the order on screen
 
     var lastPlayed: [String: Double] {
         get { UserDefaults.standard.dictionary(forKey: "lastPlayed") as? [String: Double] ?? [:] }
@@ -327,9 +449,13 @@ struct HomeView: View {
                 if let g = m.launching { launchingView(g, H).transition(.opacity) }
                 if m.menuOpen { menuView(H).transition(.opacity) }
                 if m.addonsOpen { addonsView(H).transition(.opacity) }
+                if m.settingsOpen { settingsView(H).transition(.opacity) }
+                if m.playersOpen { playersView(H).transition(.opacity) }
             }
             .animation(.easeOut(duration: 0.2), value: m.menuOpen)
             .animation(.easeOut(duration: 0.2), value: m.addonsOpen)
+            .animation(.easeOut(duration: 0.2), value: m.settingsOpen)
+            .animation(.easeOut(duration: 0.2), value: m.playersOpen)
             .animation(.easeIn(duration: 0.45), value: m.logo)
             .animation(.easeOut(duration: 0.25), value: m.launching?.id)
         }
@@ -337,8 +463,18 @@ struct HomeView: View {
 
     func topBar(_ H: CGFloat) -> some View {
         HStack(spacing: H * 0.02) {
-            Image(systemName: "person.crop.circle.fill").font(.system(size: H * 0.055)).foregroundColor(Color(white: 0.55))
+            avatar(m.player, H * 0.062)
+            Text(playerName(m.player)).font(font(H * 0.028, .medium))
             Spacer()
+            if let b = m.padBattery {
+                HStack(spacing: H * 0.006) {
+                    Image(systemName: "gamecontroller.fill").font(.system(size: H * 0.026))
+                    Text("\(b)%").font(font(H * 0.026))
+                    if m.padCharging { Image(systemName: "bolt.fill").font(.system(size: H * 0.02)) }
+                }
+                .foregroundColor(b <= 15 && !m.padCharging ? .red : .white)
+                .padding(.trailing, H * 0.015)
+            }
             Text(m.now, format: .dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits)).font(font(H * 0.032, .medium))
             if let b = m.battery {
                 HStack(spacing: H * 0.006) {
@@ -355,8 +491,11 @@ struct HomeView: View {
     func tileView(_ g: Game, _ i: Int, _ tile: CGFloat, _ H: CGFloat) -> some View {
         let on = i == m.sel
         return VStack(alignment: .leading, spacing: H * 0.018) {
-            Text(g.name).font(font(H * 0.032, .medium)).foregroundColor(cyan).lineLimit(1).fixedSize()
-                .frame(width: tile, alignment: .leading).opacity(on ? 1 : 0)
+            VStack(alignment: .leading, spacing: H * 0.004) {
+                Text(g.name).font(font(H * 0.032, .medium)).foregroundColor(cyan).lineLimit(1).fixedSize()
+                Text(playTimeText(m.playTime[g.id] ?? 0) ?? " ").font(font(H * 0.022)).foregroundColor(Color(white: 0.7)).lineLimit(1).fixedSize()
+            }
+            .frame(width: tile, alignment: .leading).opacity(on ? 1 : 0)
             Image(nsImage: g.tile).resizable().interpolation(.high)
                 .frame(width: tile * (1 + 2 * TILE_PAD), height: tile * (1 + 2 * TILE_PAD)).padding(-tile * TILE_PAD)
                 .overlay(RoundedRectangle(cornerRadius: tile * 0.05).stroke(on ? cyan : .clear, lineWidth: H * 0.006).padding(-H * 0.009))
@@ -398,6 +537,7 @@ struct HomeView: View {
                 Text(m.controller ?? L("connect")).font(font(H * 0.024))
                 Spacer()
                 hint("a.circle.fill", L("play"), H)
+                hint("x.circle.fill", L("basic"), H)
                 hint("y.circle.fill", L("m6"), H)
                 hint("plus.circle.fill", L("options"), H)
                 hint("house.circle.fill", L("homeHint"), H)
@@ -479,6 +619,108 @@ struct HomeView: View {
         }
     }
 
+    func avatar(_ i: Int, _ size: CGFloat) -> some View {
+        Circle().fill(playerColors[i % 4]).frame(width: size, height: size)
+            .overlay(Image(systemName: playerSymbols[i % 4]).font(.system(size: size * 0.45, weight: .bold)).foregroundColor(.white))
+    }
+
+    func panel<C: View>(_ H: CGFloat, @ViewBuilder _ c: () -> C) -> some View {
+        ZStack {
+            Color.black.opacity(0.6).ignoresSafeArea()
+            VStack(alignment: .leading, spacing: H * 0.012) { c() }
+                .padding(H * 0.045)
+                .background(RoundedRectangle(cornerRadius: H * 0.025).fill(Color(white: 0.21)))
+        }
+    }
+
+    func gameHeader(_ title: String, _ H: CGFloat) -> some View {
+        let g = m.games.indices.contains(m.sel) ? m.games[m.sel] : nil
+        return HStack(spacing: H * 0.02) {
+            if let g { Image(nsImage: g.icon).resizable().interpolation(.high).frame(width: H * 0.07, height: H * 0.07).clipShape(RoundedRectangle(cornerRadius: H * 0.01)) }
+            VStack(alignment: .leading, spacing: H * 0.004) {
+                Text(title).font(font(H * 0.04, .bold)).foregroundColor(.white)
+                if let g { Text(g.name).font(font(H * 0.024)).foregroundColor(cyan).lineLimit(1) }
+            }
+        }
+        .padding(.bottom, H * 0.01)
+    }
+
+    // The selected game's launch settings: ◀ ▶ (or A) changes the selected one, written at once
+    func settingsView(_ H: CGFloat) -> some View {
+        panel(H) {
+            gameHeader(L("m7"), H)
+            if m.settings.isEmpty {
+                Text(L("noSettings")).font(font(H * 0.028)).foregroundColor(.gray).frame(width: H * 1.05, alignment: .leading).padding(.vertical, H * 0.04)
+            } else if snapshot {
+                VStack(alignment: .leading, spacing: H * 0.006) { ForEach(Array(m.settings.prefix(9).enumerated()), id: \.offset) { i, s in settingRow(s, i, H) } }
+            } else {
+                ScrollViewReader { proxy in
+                    ScrollView(.vertical, showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: H * 0.006) { ForEach(Array(m.settings.enumerated()), id: \.offset) { i, s in settingRow(s, i, H).id(i) } }
+                    }
+                    .frame(height: H * 0.58)
+                    .onChange(of: m.settingsSel) { _, new in withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(new, anchor: .center) } }
+                    .onAppear { proxy.scrollTo(m.settingsSel, anchor: .center) }
+                }
+            }
+            Text(L("nextStart")).font(font(H * 0.022)).foregroundColor(.gray).padding(.top, H * 0.01)
+            HStack(spacing: H * 0.03) { if !m.settings.isEmpty { Text(L("change")) }; Text(L("close")) }.font(font(H * 0.022)).foregroundColor(.gray)
+        }
+    }
+
+    func settingRow(_ s: Setting, _ i: Int, _ H: CGFloat) -> some View {
+        let on = i == m.settingsSel
+        let header = i == 0 || m.settings[i - 1].basic != s.basic
+        let blocked = s.needs.map { need -> Bool in
+            let parts = need.split(separator: "=", maxSplits: 1).map(String.init)
+            guard parts.count == 2, let other = m.settings.first(where: { $0.env == parts[0] }) else { return false }
+            return other.value != parts[1]
+        } ?? false
+        return VStack(alignment: .leading, spacing: H * 0.006) {
+            if header {
+                Text(s.basic ? L("basic") : L("advanced")).font(font(H * 0.024, .semibold)).foregroundColor(.gray)
+                    .padding(.top, i == 0 ? 0 : H * 0.016).padding(.leading, H * 0.025)
+            }
+            HStack(spacing: H * 0.02) {
+                Text(T(s.label)).font(font(H * 0.027)).foregroundColor(blocked ? .gray : .white).lineLimit(1)
+                Spacer(minLength: H * 0.02)
+                HStack(spacing: H * 0.012) {
+                    if on { Image(systemName: "chevron.left").font(.system(size: H * 0.018, weight: .bold)) }
+                    Text(s.shown).font(font(H * 0.025, .semibold)).lineLimit(1)
+                    if on { Image(systemName: "chevron.right").font(.system(size: H * 0.018, weight: .bold)) }
+                }
+                .foregroundColor(on ? cyan : Color(white: 0.8))
+            }
+            .padding(.horizontal, H * 0.025).padding(.vertical, H * 0.011)
+            .frame(width: H * 1.05, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: H * 0.012).fill(on ? cyan.opacity(0.22) : .clear))
+            .overlay(RoundedRectangle(cornerRadius: H * 0.012).stroke(on ? cyan : .clear, lineWidth: H * 0.004))
+        }
+    }
+
+    // Who is playing: four players, each with their own saves
+    func playersView(_ H: CGFloat) -> some View {
+        panel(H) {
+            Text(L("players")).font(font(H * 0.04, .bold)).foregroundColor(.white).padding(.bottom, H * 0.02)
+            HStack(spacing: H * 0.05) {
+                ForEach(0..<4, id: \.self) { i in
+                    let on = i == m.playersSel
+                    VStack(spacing: H * 0.018) {
+                        avatar(i, H * 0.16)
+                            .overlay(Circle().stroke(on ? cyan : .clear, lineWidth: H * 0.007).padding(-H * 0.012))
+                            .overlay(alignment: .bottomTrailing) {
+                                if i == m.player { Image(systemName: "checkmark.circle.fill").font(.system(size: H * 0.04)).foregroundColor(.white).background(Circle().fill(Color(white: 0.21))) }
+                            }
+                            .scaleEffect(on ? 1.06 : 1).animation(.easeOut(duration: 0.15), value: on)
+                        Text(playerName(i)).font(font(H * 0.028, on ? .semibold : .regular)).foregroundColor(on ? cyan : .white)
+                    }
+                }
+            }
+            .padding(.horizontal, H * 0.02).padding(.bottom, H * 0.02)
+            HStack(spacing: H * 0.03) { Text(L("choose")); Text(L("close")) }.font(font(H * 0.022)).foregroundColor(.gray)
+        }
+    }
+
     func addonRow(_ a: Addon, _ i: Int, _ H: CGFloat) -> some View {
         let on = i == m.addonsSel
         let header = i == 0 || m.addons[i - 1].kind != a.kind
@@ -546,7 +788,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var running: String?          // the game started from here (or the one HOME asked to quit)
     let startedAt = Date()
     var lastDir = 0, dirSince = Date.distantPast, lastRepeat = Date.distantPast
-    var prevA = false, prevB = false, prevMenu = false, prevY = false
+    var prevA = false, prevB = false, prevMenu = false, prevY = false, prevX = false, prevView = false
+    var sessions: [String: Date] = [:]   // games running now, since when (for the time played)
     var homeSince: Date?, homeDone = false, prevHome = false
     var quietUntil = Date.distantPast   // a controller turned off from here may connect again for a moment: no coming up for it
     var hadController = false, lastCheck = Date.distantPast, prevWake = false
@@ -605,6 +848,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                   let id = app.bundleIdentifier, id == self.running else { return }
             self.gameEnded(id)
         }
+        // Time played: from a game's start to its end, whether it was started here or from Finder
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didLaunchApplicationNotification, object: nil, queue: .main) { [weak self] n in
+            guard let self, let id = (n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier, isGame(id), self.sessions[id] == nil else { return }
+            self.sessions[id] = Date()
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil, queue: .main) { [weak self] n in
+            guard let self, let id = (n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier, let t0 = self.sessions.removeValue(forKey: id) else { return }
+            let secs = Date().timeIntervalSince(t0)
+            if secs > 0, secs < 24 * 3600 { var pt = self.m.playTime; pt[id, default: 0] += secs; self.m.playTime = pt; self.log("played \(id) for \(Int(secs / 60)) min") }
+        }
+        for a in NSWorkspace.shared.runningApplications { if let id = a.bundleIdentifier, isGame(id) { sessions[id] = a.launchDate ?? Date() } }
         timer = Timer(timeInterval: 1.0 / 60, repeats: true) { [weak self] _ in self?.poll() }
         RunLoop.main.add(timer!, forMode: .common)
         m.readBattery()
@@ -624,7 +878,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func show(intro: Bool = true) {
         let wasVisible = window.isVisible
-        m.scan(); m.sel = 0; m.launching = nil; m.menuOpen = false; m.addonsOpen = false; m.now = Date(); m.readBattery()
+        m.scan(); m.sel = 0; m.launching = nil; m.menuOpen = false; m.addonsOpen = false; m.settingsOpen = false; m.playersOpen = false; m.now = Date(); m.readBattery()
         if !wasVisible { opening(full: intro) }
         NSApp.setActivationPolicy(.regular)
         place()
@@ -764,7 +1018,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func updateController() {
-        m.controller = GCController.controllers().first(where: { $0.extendedGamepad != nil }).map { $0.vendorName ?? $0.productCategory }
+        let c = GCController.controllers().first(where: { $0.extendedGamepad != nil })
+        m.controller = c.map { $0.vendorName ?? $0.productCategory }
+        readPadBattery(c)
+    }
+
+    func readPadBattery(_ c: GCController?) {
+        guard let b = c?.battery, b.batteryState != .unknown || b.batteryLevel > 0 else { m.padBattery = nil; return }
+        let level = Int((b.batteryLevel * 100).rounded())
+        if m.padBattery != level { m.padBattery = level }
+        let ch = b.batteryState == .charging || b.batteryState == .full
+        if m.padCharging != ch { m.padCharging = ch }
     }
 
     // MARK: games
@@ -781,6 +1045,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         running = g.id; m.launching = g; m.menuOpen = false
         sound("Pop")
         let cfg = NSWorkspace.OpenConfiguration(); cfg.activates = true
+        if let save = saveFolder(g, player: m.player) {   // players 2 to 4: their own save folder, which the launcher keeps over its own
+            try? FileManager.default.createDirectory(at: save, withIntermediateDirectories: true)
+            cfg.environment = ["DM_SAVE": save.path]
+            log("\(g.name) as \(playerName(m.player)): saves in \(save.path)")
+        }
         NSWorkspace.shared.openApplication(at: g.url, configuration: cfg) { [weak self] _, err in
             DispatchQueue.main.async {
                 guard let self else { return }
@@ -823,6 +1092,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if now.timeIntervalSince(m.now) >= 1 {
             m.now = now
             if Int(now.timeIntervalSince1970) % 30 == 0 { m.readBattery() }
+            if Int(now.timeIntervalSince1970) % 10 == 0 { readPadBattery(GCController.controllers().first(where: { $0.extendedGamepad != nil })) }
         }
         // A controller that has appeared since the last look (once a second): as the connect notification, which a controller turned off
         // and on again does not always bring
@@ -849,7 +1119,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let swap = nintendo != UserDefaults.standard.bool(forKey: "swapAB")
         let a = (swap ? pad.buttonB : pad.buttonA).isPressed, b = (swap ? pad.buttonA : pad.buttonB).isPressed, menu = pad.buttonMenu.isPressed
         let yb = (swap ? pad.buttonX : pad.buttonY).isPressed   // the top button (△ on PlayStation, Y on Xbox; X on Nintendo controllers, where Y and X swap with A and B)
-        defer { prevA = a; prevB = b; prevMenu = menu; prevY = yb }
+        let xb = (swap ? pad.buttonY : pad.buttonX).isPressed   // the left button (□ on PlayStation)
+        let view = pad.buttonOptions?.isPressed ?? false         // Share / View / −
+        defer { prevA = a; prevB = b; prevMenu = menu; prevY = yb; prevX = xb; prevView = view }
         // While this screen shows, the controller drives it whether or not macOS made this app the active one: an app that comes up by
         // itself (a controller connecting) is not always let in front, and the controller's input reaches it in the background anyway.
         guard window.isVisible, running == nil, !m.logo else { lastDir = 0; return }
@@ -862,6 +1134,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if b && !prevB { back() }
         if menu && !prevMenu { toggleMenu() }
         if yb && !prevY { openAddons() }
+        if xb && !prevX { openSettings() }
+        if view && !prevView { openPlayers() }
     }
 
     func key(_ k: UInt16) {
@@ -872,14 +1146,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case 126: move(2)
         case 125: move(-2)
         case 36, 76: confirm()
-        case 53: if m.menuOpen || m.addonsOpen { back() } else { hide() }
+        case 53: if m.menuOpen || m.addonsOpen || m.settingsOpen || m.playersOpen { back() } else { hide() }
         case 48: toggleMenu()
         case 16: openAddons()   // Y
+        case 7: openSettings()  // X
+        case 35: openPlayers()  // P
         default: break
         }
     }
 
     func move(_ dir: Int) {   // 1 right, -1 left, 2 up, -2 down
+        if m.settingsOpen {
+            guard !m.settings.isEmpty else { return }
+            if abs(dir) == 2 {
+                let n = min(max(m.settingsSel + (dir > 0 ? -1 : 1), 0), m.settings.count - 1)
+                if n != m.settingsSel { m.settingsSel = n; sound("Tink") }
+            } else { changeSetting(dir) }
+            return
+        }
+        if m.playersOpen {
+            guard abs(dir) == 1 else { return }
+            let n = min(max(m.playersSel + dir, 0), 3)
+            if n != m.playersSel { m.playersSel = n; sound("Tink") }
+            return
+        }
         if m.addonsOpen {
             guard abs(dir) == 2, !m.addons.isEmpty else { return }
             let n = min(max(m.addonsSel + (dir > 0 ? -1 : 1), 0), m.addons.count - 1)
@@ -898,16 +1188,41 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func confirm() {
+        if m.settingsOpen { changeSetting(1); return }
+        if m.playersOpen { m.player = m.playersSel; m.playersOpen = false; sound("Pop"); log("player: \(playerName(m.player))"); return }
         if m.addonsOpen { toggleAddon(); return }
         if m.menuOpen { menuAction(m.menuSel); return }
         if m.games.indices.contains(m.sel) { launch(m.games[m.sel]) }
     }
 
-    func back() { if m.addonsOpen { m.addonsOpen = false } else if m.menuOpen { m.menuOpen = false } }
+    func back() {
+        if m.settingsOpen { m.settingsOpen = false } else if m.playersOpen { m.playersOpen = false }
+        else if m.addonsOpen { m.addonsOpen = false } else if m.menuOpen { m.menuOpen = false }
+    }
+
+    var anyPanel: Bool { m.addonsOpen || m.settingsOpen || m.playersOpen }
+
+    func openSettings() {
+        guard !anyPanel, m.games.indices.contains(m.sel) else { return }
+        m.settings = GameSettings(m.games[m.sel])?.load() ?? []; m.settingsSel = 0; m.menuOpen = false; m.settingsOpen = true
+        sound("Tink")
+    }
+
+    func changeSetting(_ dir: Int) {
+        guard m.settings.indices.contains(m.settingsSel), m.games.indices.contains(m.sel), let gs = GameSettings(m.games[m.sel]) else { return }
+        var st = m.settings[m.settingsSel]; gs.step(&st, dir); m.settings[m.settingsSel] = st
+        sound("Tink"); log("\(m.games[m.sel].name): \(st.env) = \(st.value)")
+    }
+
+    func openPlayers() {
+        guard !anyPanel else { return }
+        m.playersSel = m.player; m.menuOpen = false; m.playersOpen = true
+        sound("Tink")
+    }
 
     // The selected game's mods and cheats (games nxnative built; others have none)
     func openAddons() {
-        guard !m.addonsOpen, m.games.indices.contains(m.sel) else { return }
+        guard !anyPanel, m.games.indices.contains(m.sel) else { return }
         let g = m.games[m.sel]
         m.addons = Addons(g.id)?.load() ?? []; m.addonsSel = 0; m.addonsNote = nil; m.menuOpen = false; m.addonsOpen = true
         log("mods and cheats of \(g.name): \(m.addons.filter { $0.kind == .mod }.count) mods, \(m.addons.filter { $0.kind == .cheat }.count) cheats")
@@ -937,17 +1252,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    func toggleMenu() { guard !m.addonsOpen else { return }; m.menuSel = 0; m.menuOpen.toggle() }
+    func toggleMenu() { guard !anyPanel else { return }; m.menuSel = 0; m.menuOpen.toggle() }
 
     func menuAction(_ i: Int) {
         switch i {
-        case 0: if m.games.indices.contains(m.sel) { launch(m.games[m.sel], settings: true) }
-        case 1: openAddons()
-        case 2: m.scan(); m.menuOpen = false
-        case 3: UserDefaults.standard.set(!UserDefaults.standard.bool(forKey: "swapAB"), forKey: "swapAB"); m.menuOpen = false
-        case 4: m.menuOpen = false; hide()
-        case 5: m.menuOpen = false; turnOffController(); hide()
-        case 6:
+        case 0: m.menuOpen = false; openSettings()
+        case 1: m.menuOpen = false; openAddons()
+        case 2: m.menuOpen = false; openPlayers()
+        case 3: if m.games.indices.contains(m.sel) { launch(m.games[m.sel], settings: true) }
+        case 4: m.scan(); m.menuOpen = false
+        case 5: UserDefaults.standard.set(!UserDefaults.standard.bool(forKey: "swapAB"), forKey: "swapAB"); m.menuOpen = false
+        case 6: m.menuOpen = false; hide()
+        case 7: m.menuOpen = false; turnOffController(); hide()
+        case 8:
             m.menuOpen = false; turnOffController(); hide()
             let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/bin/pmset"); p.arguments = ["sleepnow"]; try? p.run()
         default: break
@@ -977,6 +1294,12 @@ if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLi
        let k = m.games.firstIndex(where: { $0.id == CommandLine.arguments[j + 1] }) {
         m.sel = k; m.addons = Addons(m.games[k].id)?.load() ?? []; m.addonsSel = 1; m.addonsOpen = true
     }
+    if let j = CommandLine.arguments.firstIndex(of: "--settings"), j + 1 < CommandLine.arguments.count,
+       let k = m.games.firstIndex(where: { $0.id == CommandLine.arguments[j + 1] }) {
+        m.sel = k; m.settings = GameSettings(m.games[k])?.load() ?? []; m.settingsSel = 0; m.settingsOpen = true
+    }
+    if CommandLine.arguments.contains("--players") { m.playersOpen = true; m.playersSel = 1 }
+    m.padBattery = 80
     let r = ImageRenderer(content: HomeView(m: m, snapshot: true).frame(width: 1920, height: 1080).environment(\.colorScheme, .dark))
     r.scale = 1
     if let img = r.nsImage, let t = img.tiffRepresentation, let rep = NSBitmapImageRep(data: t), let png = rep.representation(using: .png, properties: [:]) {
