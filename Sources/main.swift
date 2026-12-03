@@ -1,12 +1,13 @@
 // Console: a home screen for the TV that lists the nxnative games in /Applications and is driven by a game controller.
 // It runs in the background from login (LaunchAgent, --hidden) and comes to the front when a controller connects, when it is opened
-// again, or when a game started from it ends. A starts the selected game without its settings window; Y opens its mods and cheats; + opens the options;
+// again, or when a game started from it ends. A starts the selected game without its settings window; X opens its settings, Y its mods and cheats; + opens the options;
 // holding HOME (1.2 s) while a game runs quits the game and comes back here. Arrows, Return, Escape and Tab do the same on a keyboard.
 // --snapshot <file.png> draws the screen into a PNG at 1920x1080 and exits (to check the look without taking over the screen).
 import AppKit
 import SwiftUI
 import GameController
 import IOKit.ps
+import IOKit.hid
 import IOBluetooth
 import ApplicationServices
 import CoreAudio
@@ -1023,10 +1024,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         readPadBattery(c)
     }
 
+    // A DualShock 4 on Bluetooth sends short input reports, with no battery in them, until asked for a feature report (0x02): then it sends
+    // its full ones, and GameController reports its battery (and macOS its motion). Asked once per connection, and again while the battery stays unknown.
+    var sonyAsked = Date.distantPast
+    func askSonyFullReports() {
+        guard Date().timeIntervalSince(sonyAsked) > 20 else { return }
+        sonyAsked = Date()
+        let mgr = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
+        IOHIDManagerSetDeviceMatching(mgr, [kIOHIDVendorIDKey: 0x054C] as CFDictionary)   // Sony
+        guard IOHIDManagerOpen(mgr, IOOptionBits(kIOHIDOptionsTypeNone)) == kIOReturnSuccess else { return }
+        for d in (IOHIDManagerCopyDevices(mgr) as? Set<IOHIDDevice>) ?? [] {
+            let pid = IOHIDDeviceGetProperty(d, kIOHIDProductIDKey as CFString) as? Int ?? 0
+            guard [0x05C4, 0x09CC, 0x0BA0].contains(pid) else { continue }   // DualShock 4, its second model and its USB dongle
+            var len = 64; var buf = [UInt8](repeating: 0, count: 64)
+            let r = IOHIDDeviceGetReport(d, kIOHIDReportTypeFeature, 0x02, &buf, &len)
+            log("DualShock 4: full reports asked (\(r == kIOReturnSuccess ? "ok" : String(format: "0x%x", r)))")
+        }
+        IOHIDManagerClose(mgr, IOOptionBits(kIOHIDOptionsTypeNone))
+    }
+
     func readPadBattery(_ c: GCController?) {
-        guard let b = c?.battery, b.batteryState != .unknown || b.batteryLevel > 0 else { m.padBattery = nil; return }
+        guard let b = c?.battery, b.batteryState != .unknown || b.batteryLevel > 0 else {
+            m.padBattery = nil
+            if let c, (c.vendorName ?? "").localizedCaseInsensitiveContains("dualshock") || c.productCategory.localizedCaseInsensitiveContains("dualshock") || (c.vendorName ?? "") == "PS4" {
+                askSonyFullReports(); DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.readPadBattery(GCController.controllers().first(where: { $0.extendedGamepad != nil })) }
+            }
+            return
+        }
         let level = Int((b.batteryLevel * 100).rounded())
-        if m.padBattery != level { m.padBattery = level }
+        if m.padBattery != level { if m.padBattery == nil { log("controller battery: \(level)%") }; m.padBattery = level }
         let ch = b.batteryState == .charging || b.batteryState == .full
         if m.padCharging != ch { m.padCharging = ch }
     }
