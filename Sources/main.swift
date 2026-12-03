@@ -1,6 +1,6 @@
 // Console: a home screen for the TV that lists the nxnative games in /Applications and is driven by a game controller.
 // It runs in the background from login (LaunchAgent, --hidden) and comes to the front when a controller connects, when it is opened
-// again, or when a game started from it ends. A starts the selected game without its settings window; + opens the options;
+// again, or when a game started from it ends. A starts the selected game without its settings window; Y opens its mods and cheats; + opens the options;
 // holding HOME (1.2 s) while a game runs quits the game and comes back here. Arrows, Return, Escape and Tab do the same on a keyboard.
 // --snapshot <file.png> draws the screen into a PNG at 1920x1080 and exits (to check the look without taking over the screen).
 import AppKit
@@ -27,22 +27,28 @@ let extraIDs: Set<String> = {
 let strings: [String: [String: String]] = [
     "en": ["noGames": "No games found in Applications", "connect": "Connect a controller", "play": "Play", "options": "Options",
            "homeHint": "Hold in a game: back here", "close": "B: close", "m0": "Play with the game's settings", "m1": "Refresh the list",
-           "m2": "Swap the A and B buttons", "m3": "Exit to the desktop", "m4": "Put the Mac to sleep", "m5": "Turn off the controller and exit"],
+           "m2": "Swap the A and B buttons", "m3": "Exit to the desktop", "m4": "Put the Mac to sleep", "m5": "Turn off the controller and exit",
+           "m6": "Mods and cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "No mods or cheats for this game", "nextStart": "Changes apply the next time the game starts", "onOff": "A: on / off", "on": "On", "off": "Off", "saveFailed": "Could not save the change"],
     "es": ["noGames": "No hay juegos en Aplicaciones", "connect": "Conecta un mando", "play": "Jugar", "options": "Opciones",
            "homeHint": "Mantener en el juego: volver aquí", "close": "B: cerrar", "m0": "Jugar con los ajustes del juego", "m1": "Actualizar la lista",
-           "m2": "Intercambiar los botones A y B", "m3": "Salir al escritorio", "m4": "Poner el Mac en reposo", "m5": "Apagar el mando y salir"],
+           "m2": "Intercambiar los botones A y B", "m3": "Salir al escritorio", "m4": "Poner el Mac en reposo", "m5": "Apagar el mando y salir",
+           "m6": "Mods y trucos", "mods": "Mods", "cheats": "Trucos", "noAddons": "Este juego no tiene mods ni trucos", "nextStart": "Los cambios se aplican la próxima vez que abras el juego", "onOff": "A: activar / desactivar", "on": "Sí", "off": "No", "saveFailed": "No se pudo guardar el cambio"],
     "fr": ["noGames": "Aucun jeu dans Applications", "connect": "Connectez une manette", "play": "Jouer", "options": "Options",
            "homeHint": "Maintenir en jeu : revenir ici", "close": "B : fermer", "m0": "Jouer avec les réglages du jeu", "m1": "Actualiser la liste",
-           "m2": "Inverser les boutons A et B", "m3": "Quitter vers le bureau", "m4": "Suspendre le Mac", "m5": "Éteindre la manette et quitter"],
+           "m2": "Inverser les boutons A et B", "m3": "Quitter vers le bureau", "m4": "Suspendre le Mac", "m5": "Éteindre la manette et quitter",
+           "m6": "Mods et codes", "mods": "Mods", "cheats": "Codes", "noAddons": "Aucun mod ni code pour ce jeu", "nextStart": "Les changements s'appliquent au prochain lancement du jeu", "onOff": "A : activer / désactiver", "on": "Oui", "off": "Non", "saveFailed": "Impossible d'enregistrer le changement"],
     "de": ["noGames": "Keine Spiele in Programme", "connect": "Controller verbinden", "play": "Spielen", "options": "Optionen",
            "homeHint": "Im Spiel halten: hierher zurück", "close": "B: schließen", "m0": "Mit den Spieleinstellungen spielen", "m1": "Liste aktualisieren",
-           "m2": "Tasten A und B tauschen", "m3": "Zum Schreibtisch", "m4": "Mac in den Ruhezustand", "m5": "Controller ausschalten und beenden"],
+           "m2": "Tasten A und B tauschen", "m3": "Zum Schreibtisch", "m4": "Mac in den Ruhezustand", "m5": "Controller ausschalten und beenden",
+           "m6": "Mods und Cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "Keine Mods oder Cheats für dieses Spiel", "nextStart": "Änderungen gelten beim nächsten Spielstart", "onOff": "A: ein / aus", "on": "Ein", "off": "Aus", "saveFailed": "Änderung konnte nicht gespeichert werden"],
     "it": ["noGames": "Nessun gioco in Applicazioni", "connect": "Collega un controller", "play": "Gioca", "options": "Opzioni",
            "homeHint": "Tieni premuto nel gioco: torna qui", "close": "B: chiudi", "m0": "Gioca con le impostazioni del gioco", "m1": "Aggiorna l'elenco",
-           "m2": "Scambia i pulsanti A e B", "m3": "Esci alla scrivania", "m4": "Metti il Mac in stop", "m5": "Spegni il controller ed esci"],
+           "m2": "Scambia i pulsanti A e B", "m3": "Esci alla scrivania", "m4": "Metti il Mac in stop", "m5": "Spegni il controller ed esci",
+           "m6": "Mod e trucchi", "mods": "Mod", "cheats": "Trucchi", "noAddons": "Nessuna mod o trucco per questo gioco", "nextStart": "Le modifiche valgono dal prossimo avvio del gioco", "onOff": "A: attiva / disattiva", "on": "Sì", "off": "No", "saveFailed": "Impossibile salvare la modifica"],
     "pt": ["noGames": "Nenhum jogo em Aplicativos", "connect": "Conecte um controle", "play": "Jogar", "options": "Opções",
            "homeHint": "Segure no jogo: voltar aqui", "close": "B: fechar", "m0": "Jogar com os ajustes do jogo", "m1": "Atualizar a lista",
-           "m2": "Trocar os botões A e B", "m3": "Sair para a mesa", "m4": "Colocar o Mac em repouso", "m5": "Desligar o controle e sair"],
+           "m2": "Trocar os botões A e B", "m3": "Sair para a mesa", "m4": "Colocar o Mac em repouso", "m5": "Desligar o controle e sair",
+           "m6": "Mods e truques", "mods": "Mods", "cheats": "Truques", "noAddons": "Nenhum mod ou truque para este jogo", "nextStart": "As mudanças valem na próxima vez que o jogo abrir", "onOff": "A: ligar / desligar", "on": "Sim", "off": "Não", "saveFailed": "Não foi possível salvar a mudança"],
 ]
 let lang: String = {
     let a = CommandLine.arguments
@@ -55,6 +61,125 @@ func L(_ k: String) -> String { strings[lang]?[k] ?? strings["en"]?[k] ?? k }
 func isGame(_ id: String?) -> Bool { guard let id else { return false }; return id.hasPrefix(gamePrefix) || extraIDs.contains(id) }
 
 struct Game: Identifiable { let id: String; let name: String; let url: URL; let icon: NSImage; let tile: NSImage }
+
+// MARK: mods and cheats
+// What nxnative reads at a game's launch, in ~/Library/Application Support/nxnative/<title ID>/:
+//  - mods: each folder of mods/ (with a romfs/ or exefs/ inside) is switched on by listing its romfs folder in the DM_ROMFS_OVERLAY= line of env.txt
+//    (folders separated by ":", the first one wins when two mods have the same file). A folder whose name starts with "00_" holds files several mods
+//    share (a merged size table, merged texts): it is not listed here and stays on, first, while any mod is on.
+//    The order is kept per game (modOrder.<title ID>): a mod switched off and on again goes back to its place, so the one meant to win still wins.
+//  - cheats: cheats/<build ID>.txt (Atmosphère format: a [Name] line before each cheat's codes; {Name} is always on), with the ones switched on
+//    listed in <build ID>.enabled, one name per line (a repeated name's later entries are "Name #2", "Name #3", ...), as nxnative's Cheats menu keeps them.
+struct Addon { enum Kind { case mod, cheat }; let kind: Kind; let key: String; let name: String; var on: Bool }
+
+func titleID(_ bundleID: String) -> String? {
+    guard bundleID.hasPrefix(gamePrefix) else { return nil }
+    let t = bundleID.dropFirst(gamePrefix.count).uppercased()
+    return t.count == 16 && t.allSatisfy(\.isHexDigit) ? t : nil
+}
+
+struct Addons {
+    let dir: URL
+    var envURL: URL { dir.appendingPathComponent("env.txt") }
+    var modsDir: URL { dir.appendingPathComponent("mods") }
+    var cheatsDir: URL { dir.appendingPathComponent("cheats") }
+    let orderKey: String
+
+    init?(_ bundleID: String) {
+        guard let t = titleID(bundleID) else { return nil }
+        dir = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/nxnative/" + t)
+        orderKey = "modOrder." + t
+    }
+
+    static func prettyName(_ folder: String) -> String {   // "09_beavis" → "Beavis", "mkw_300cc" → "Mkw 300cc"
+        var s = folder
+        if let r = s.range(of: #"^\d+[a-z]?_"#, options: .regularExpression) { s.removeSubrange(r) }
+        s = s.replacingOccurrences(of: "_", with: " ")
+        return s.prefix(1).uppercased() + s.dropFirst()
+    }
+
+    func overlayRoots() -> [String] {
+        let lines = ((try? String(contentsOf: envURL, encoding: .utf8)) ?? "").components(separatedBy: "\n")
+        guard let l = lines.first(where: { $0.hasPrefix("DM_ROMFS_OVERLAY=") }) else { return [] }
+        return l.dropFirst("DM_ROMFS_OVERLAY=".count).split(separator: ":").map(String.init).filter { !$0.isEmpty }
+    }
+
+    func folders() -> [String] {
+        let fm = FileManager.default
+        return ((try? fm.contentsOfDirectory(atPath: modsDir.path)) ?? []).filter { f in
+            var d: ObjCBool = false
+            return !f.hasPrefix(".") && fm.fileExists(atPath: modsDir.appendingPathComponent(f).path, isDirectory: &d) && d.boolValue
+                && (fm.fileExists(atPath: modsDir.appendingPathComponent(f + "/romfs").path) || fm.fileExists(atPath: modsDir.appendingPathComponent(f + "/exefs").path))
+        }.sorted()
+    }
+
+    func root(_ f: String) -> String { modsDir.appendingPathComponent(f + "/romfs").path }
+
+    // All mod folders in winning order: the order kept for this game, else the order of env.txt, then the rest by name
+    func order(_ all: [String]) -> [String] {
+        let envFolders = overlayRoots().compactMap { r in all.first { root($0) == r } }
+        let kept = (UserDefaults.standard.stringArray(forKey: orderKey) ?? []).filter(all.contains)
+        var out = kept.isEmpty ? envFolders : kept
+        for f in all where !out.contains(f) { out.append(f) }
+        let base = out.filter { $0.hasPrefix("00_") }
+        return base + out.filter { !$0.hasPrefix("00_") }
+    }
+
+    func cheatFile() -> URL? {
+        let fm = FileManager.default
+        let txts = ((try? fm.contentsOfDirectory(at: cheatsDir, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []).filter {
+            $0.pathExtension.lowercased() == "txt" && $0.deletingPathExtension().lastPathComponent.count == 16 && $0.deletingPathExtension().lastPathComponent.allSatisfy(\.isHexDigit)
+        }
+        func date(_ u: URL) -> Date { (try? u.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast }
+        let withEnabled = txts.filter { fm.fileExists(atPath: $0.deletingPathExtension().path + ".enabled") }
+        return (withEnabled.isEmpty ? txts : withEnabled).max { date($0) < date($1) }
+    }
+
+    func load() -> [Addon] {
+        var out: [Addon] = []
+        let all = folders(), on = Set(overlayRoots())
+        for f in order(all) where !f.hasPrefix("00_") { out.append(Addon(kind: .mod, key: f, name: Self.prettyName(f), on: on.contains(root(f)))) }
+        if let cf = cheatFile() {
+            let enabled = Set(((try? String(contentsOf: URL(fileURLWithPath: cf.deletingPathExtension().path + ".enabled"), encoding: .utf8)) ?? "")
+                .components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })
+            var seen: [String: Int] = [:]
+            for l in ((try? String(contentsOf: cf, encoding: .utf8)) ?? "").components(separatedBy: .newlines) {
+                let t = l.trimmingCharacters(in: .whitespaces)
+                guard t.hasPrefix("["), t.hasSuffix("]"), t.count > 2 else { continue }
+                let name = String(t.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces)
+                let n = (seen[name] ?? 0) + 1; seen[name] = n
+                let key = n == 1 ? name : "\(name) #\(n)"
+                let shown = key.replacingOccurrences(of: #"\s*\((made|by)[^)]*\)"#, with: "", options: .regularExpression)   // "(made by …)" credits stay in the file
+                out.append(Addon(kind: .cheat, key: key, name: shown.isEmpty ? key : shown, on: enabled.contains(key)))
+            }
+        }
+        return out
+    }
+
+    // Writes what the list says: the mods' line of env.txt (other lines and folders outside mods/ kept) and the cheats' .enabled file
+    func save(_ list: [Addon]) throws {
+        let all = folders(), ord = order(all)
+        UserDefaults.standard.set(ord, forKey: orderKey)
+        let onMods = Set(list.filter { $0.kind == .mod && $0.on }.map(\.key))
+        var roots = onMods.isEmpty ? [] : ord.filter { $0.hasPrefix("00_") || onMods.contains($0) }.map(root)
+        let mine = Set(all.map(root))
+        roots += overlayRoots().filter { !mine.contains($0) }   // a folder elsewhere that someone listed by hand stays, after these
+        var lines = ((try? String(contentsOf: envURL, encoding: .utf8)) ?? "").components(separatedBy: "\n")
+        if lines.last == "" { lines.removeLast() }
+        let newLine = roots.isEmpty ? nil : "DM_ROMFS_OVERLAY=" + roots.joined(separator: ":")
+        if let i = lines.firstIndex(where: { $0.hasPrefix("DM_ROMFS_OVERLAY=") }) {
+            if let n = newLine { lines[i] = n } else { lines.remove(at: i) }
+        } else if let n = newLine { lines.append(n) }
+        if lines.isEmpty, !FileManager.default.fileExists(atPath: envURL.path) {} else {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try (lines.joined(separator: "\n") + (lines.isEmpty ? "" : "\n")).write(to: envURL, atomically: true, encoding: .utf8)
+        }
+        if let cf = cheatFile() {
+            let names = list.filter { $0.kind == .cheat && $0.on }.map(\.key)
+            try (names.joined(separator: "\n") + (names.isEmpty ? "" : "\n")).write(to: URL(fileURLWithPath: cf.deletingPathExtension().path + ".enabled"), atomically: true, encoding: .utf8)
+        }
+    }
+}
 
 // The tile as the screen shows it, drawn once: the picture with rounded corners and its drop shadow, on a canvas TILE_PAD larger on each side.
 // SwiftUI drawing a blurred shadow per tile on every frame of a move made the screen stutter at TV resolution.
@@ -110,7 +235,11 @@ final class Model: ObservableObject {
     @Published var logo = false       // the opening: the logo on black
     @Published var logoIn = false     // the logo has come in
     @Published var revealed = true    // the bars and the tiles are in place (they come in one after another)
-    let menuItems = ["m0", "m1", "m2", "m3", "m5", "m4"].map { L($0) }   // the order on screen
+    @Published var addonsOpen = false // the selected game's mods and cheats
+    @Published var addons: [Addon] = []
+    @Published var addonsSel = 0
+    @Published var addonsNote: String?
+    let menuItems = ["m0", "m6", "m1", "m2", "m3", "m5", "m4"].map { L($0) }   // the order on screen
 
     var lastPlayed: [String: Double] {
         get { UserDefaults.standard.dictionary(forKey: "lastPlayed") as? [String: Double] ?? [:] }
@@ -197,8 +326,10 @@ struct HomeView: View {
                 if m.logo { logoView(H).transition(.asymmetric(insertion: .identity, removal: .opacity.combined(with: .scale(scale: 1.12)))) }
                 if let g = m.launching { launchingView(g, H).transition(.opacity) }
                 if m.menuOpen { menuView(H).transition(.opacity) }
+                if m.addonsOpen { addonsView(H).transition(.opacity) }
             }
             .animation(.easeOut(duration: 0.2), value: m.menuOpen)
+            .animation(.easeOut(duration: 0.2), value: m.addonsOpen)
             .animation(.easeIn(duration: 0.45), value: m.logo)
             .animation(.easeOut(duration: 0.25), value: m.launching?.id)
         }
@@ -267,6 +398,7 @@ struct HomeView: View {
                 Text(m.controller ?? L("connect")).font(font(H * 0.024))
                 Spacer()
                 hint("a.circle.fill", L("play"), H)
+                hint("y.circle.fill", L("m6"), H)
                 hint("plus.circle.fill", L("options"), H)
                 hint("house.circle.fill", L("homeHint"), H)
             }
@@ -302,6 +434,73 @@ struct HomeView: View {
             }
             .padding(H * 0.045)
             .background(RoundedRectangle(cornerRadius: H * 0.025).fill(Color(white: 0.21)))
+        }
+    }
+
+    // The selected game's mods and cheats, each switched on or off with A; written at once, used at the game's next start
+    func addonsView(_ H: CGFloat) -> some View {
+        let g = m.games.indices.contains(m.sel) ? m.games[m.sel] : nil
+        return ZStack {
+            Color.black.opacity(0.6).ignoresSafeArea()
+            VStack(alignment: .leading, spacing: H * 0.012) {
+                HStack(spacing: H * 0.02) {
+                    if let g { Image(nsImage: g.icon).resizable().interpolation(.high).frame(width: H * 0.07, height: H * 0.07).clipShape(RoundedRectangle(cornerRadius: H * 0.01)) }
+                    VStack(alignment: .leading, spacing: H * 0.004) {
+                        Text(L("m6")).font(font(H * 0.04, .bold)).foregroundColor(.white)
+                        if let g { Text(g.name).font(font(H * 0.024)).foregroundColor(cyan).lineLimit(1) }
+                    }
+                }
+                .padding(.bottom, H * 0.01)
+                if m.addons.isEmpty {
+                    Text(L("noAddons")).font(font(H * 0.028)).foregroundColor(.gray).frame(width: H * 1.05, alignment: .leading).padding(.vertical, H * 0.04)
+                } else if snapshot {
+                    VStack(alignment: .leading, spacing: H * 0.006) { ForEach(Array(m.addons.prefix(9).enumerated()), id: \.offset) { i, a in addonRow(a, i, H) } }
+                } else {
+                    ScrollViewReader { proxy in
+                        ScrollView(.vertical, showsIndicators: false) {
+                            VStack(alignment: .leading, spacing: H * 0.006) {
+                                ForEach(Array(m.addons.enumerated()), id: \.offset) { i, a in addonRow(a, i, H).id(i) }
+                            }
+                        }
+                        .frame(height: H * 0.58)
+                        .onChange(of: m.addonsSel) { _, new in withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(new, anchor: .center) } }
+                        .onAppear { proxy.scrollTo(m.addonsSel, anchor: .center) }
+                    }
+                }
+                Text(m.addonsNote ?? L("nextStart")).font(font(H * 0.022)).foregroundColor(m.addonsNote == nil ? .gray : .orange).padding(.top, H * 0.01)
+                HStack(spacing: H * 0.03) {
+                    if !m.addons.isEmpty { Text(L("onOff")) }
+                    Text(L("close"))
+                }
+                .font(font(H * 0.022)).foregroundColor(.gray)
+            }
+            .padding(H * 0.045)
+            .background(RoundedRectangle(cornerRadius: H * 0.025).fill(Color(white: 0.21)))
+        }
+    }
+
+    func addonRow(_ a: Addon, _ i: Int, _ H: CGFloat) -> some View {
+        let on = i == m.addonsSel
+        let header = i == 0 || m.addons[i - 1].kind != a.kind
+        return VStack(alignment: .leading, spacing: H * 0.006) {
+            if header {
+                Text(a.kind == .mod ? L("mods") : L("cheats")).font(font(H * 0.024, .semibold)).foregroundColor(.gray)
+                    .padding(.top, i == 0 ? 0 : H * 0.016).padding(.leading, H * 0.025)
+            }
+            HStack(spacing: H * 0.02) {
+                Image(systemName: a.kind == .mod ? "puzzlepiece.extension.fill" : "wand.and.stars").font(.system(size: H * 0.026)).foregroundColor(a.on ? cyan : .gray)
+                    .frame(width: H * 0.035)
+                Text(a.name).font(font(H * 0.027)).foregroundColor(.white).lineLimit(1)
+                Spacer(minLength: H * 0.02)
+                Text(a.on ? L("on") : L("off")).font(font(H * 0.022, .semibold))
+                    .foregroundColor(a.on ? .black : Color(white: 0.75))
+                    .padding(.horizontal, H * 0.016).padding(.vertical, H * 0.006)
+                    .background(Capsule().fill(a.on ? cyan : Color(white: 0.32)))
+            }
+            .padding(.horizontal, H * 0.025).padding(.vertical, H * 0.011)
+            .frame(width: H * 1.05, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: H * 0.012).fill(on ? cyan.opacity(0.22) : .clear))
+            .overlay(RoundedRectangle(cornerRadius: H * 0.012).stroke(on ? cyan : .clear, lineWidth: H * 0.004))
         }
     }
 }
@@ -347,7 +546,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var running: String?          // the game started from here (or the one HOME asked to quit)
     let startedAt = Date()
     var lastDir = 0, dirSince = Date.distantPast, lastRepeat = Date.distantPast
-    var prevA = false, prevB = false, prevMenu = false
+    var prevA = false, prevB = false, prevMenu = false, prevY = false
     var homeSince: Date?, homeDone = false, prevHome = false
     var quietUntil = Date.distantPast   // a controller turned off from here may connect again for a moment: no coming up for it
     var hadController = false, lastCheck = Date.distantPast, prevWake = false
@@ -425,7 +624,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func show(intro: Bool = true) {
         let wasVisible = window.isVisible
-        m.scan(); m.sel = 0; m.launching = nil; m.menuOpen = false; m.now = Date(); m.readBattery()
+        m.scan(); m.sel = 0; m.launching = nil; m.menuOpen = false; m.addonsOpen = false; m.now = Date(); m.readBattery()
         if !wasVisible { opening(full: intro) }
         NSApp.setActivationPolicy(.regular)
         place()
@@ -649,7 +848,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let nintendo = cat.contains("switch") || cat.contains("joy-con") || cat.contains("pro controller")
         let swap = nintendo != UserDefaults.standard.bool(forKey: "swapAB")
         let a = (swap ? pad.buttonB : pad.buttonA).isPressed, b = (swap ? pad.buttonA : pad.buttonB).isPressed, menu = pad.buttonMenu.isPressed
-        defer { prevA = a; prevB = b; prevMenu = menu }
+        let yb = (swap ? pad.buttonX : pad.buttonY).isPressed   // the top button (△ on PlayStation, Y on Xbox; X on Nintendo controllers, where Y and X swap with A and B)
+        defer { prevA = a; prevB = b; prevMenu = menu; prevY = yb }
         // While this screen shows, the controller drives it whether or not macOS made this app the active one: an app that comes up by
         // itself (a controller connecting) is not always let in front, and the controller's input reaches it in the background anyway.
         guard window.isVisible, running == nil, !m.logo else { lastDir = 0; return }
@@ -661,6 +861,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if a && !prevA { confirm() }
         if b && !prevB { back() }
         if menu && !prevMenu { toggleMenu() }
+        if yb && !prevY { openAddons() }
     }
 
     func key(_ k: UInt16) {
@@ -671,13 +872,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case 126: move(2)
         case 125: move(-2)
         case 36, 76: confirm()
-        case 53: if m.menuOpen { back() } else { hide() }
+        case 53: if m.menuOpen || m.addonsOpen { back() } else { hide() }
         case 48: toggleMenu()
+        case 16: openAddons()   // Y
         default: break
         }
     }
 
     func move(_ dir: Int) {   // 1 right, -1 left, 2 up, -2 down
+        if m.addonsOpen {
+            guard abs(dir) == 2, !m.addons.isEmpty else { return }
+            let n = min(max(m.addonsSel + (dir > 0 ? -1 : 1), 0), m.addons.count - 1)
+            if n != m.addonsSel { m.addonsSel = n; sound("Tink") }
+            return
+        }
         if m.menuOpen {
             guard abs(dir) == 2 else { return }
             let n = min(max(m.menuSel + (dir > 0 ? -1 : 1), 0), m.menuItems.count - 1)
@@ -690,11 +898,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func confirm() {
+        if m.addonsOpen { toggleAddon(); return }
         if m.menuOpen { menuAction(m.menuSel); return }
         if m.games.indices.contains(m.sel) { launch(m.games[m.sel]) }
     }
 
-    func back() { if m.menuOpen { m.menuOpen = false } }
+    func back() { if m.addonsOpen { m.addonsOpen = false } else if m.menuOpen { m.menuOpen = false } }
+
+    // The selected game's mods and cheats (games nxnative built; others have none)
+    func openAddons() {
+        guard !m.addonsOpen, m.games.indices.contains(m.sel) else { return }
+        let g = m.games[m.sel]
+        m.addons = Addons(g.id)?.load() ?? []; m.addonsSel = 0; m.addonsNote = nil; m.menuOpen = false; m.addonsOpen = true
+        log("mods and cheats of \(g.name): \(m.addons.filter { $0.kind == .mod }.count) mods, \(m.addons.filter { $0.kind == .cheat }.count) cheats")
+        sound("Tink")
+    }
+
+    func toggleAddon() {
+        guard m.addons.indices.contains(m.addonsSel), m.games.indices.contains(m.sel), let store = Addons(m.games[m.sel].id) else { return }
+        m.addons[m.addonsSel].on.toggle()
+        let a = m.addons[m.addonsSel]
+        do { try store.save(m.addons); m.addonsNote = nil; sound("Pop"); log("\(a.kind == .mod ? "mod" : "cheat") \(a.key): \(a.on ? "on" : "off")") }
+        catch { m.addons[m.addonsSel].on.toggle(); m.addonsNote = L("saveFailed"); log("saving \(a.key) failed: \(error)") }
+    }
 
     // Turns the controller off by closing its Bluetooth connection: Xbox, PlayStation and Nintendo controllers go to sleep when the Mac lets them go.
     // The connected Bluetooth devices that are a joystick or gamepad (peripheral class 5, minor 1 or 2), or that carry a connected controller's name.
@@ -711,16 +937,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    func toggleMenu() { m.menuSel = 0; m.menuOpen.toggle() }
+    func toggleMenu() { guard !m.addonsOpen else { return }; m.menuSel = 0; m.menuOpen.toggle() }
 
     func menuAction(_ i: Int) {
         switch i {
         case 0: if m.games.indices.contains(m.sel) { launch(m.games[m.sel], settings: true) }
-        case 1: m.scan(); m.menuOpen = false
-        case 2: UserDefaults.standard.set(!UserDefaults.standard.bool(forKey: "swapAB"), forKey: "swapAB"); m.menuOpen = false
-        case 3: m.menuOpen = false; hide()
-        case 4: m.menuOpen = false; turnOffController(); hide()
-        case 5:
+        case 1: openAddons()
+        case 2: m.scan(); m.menuOpen = false
+        case 3: UserDefaults.standard.set(!UserDefaults.standard.bool(forKey: "swapAB"), forKey: "swapAB"); m.menuOpen = false
+        case 4: m.menuOpen = false; hide()
+        case 5: m.menuOpen = false; turnOffController(); hide()
+        case 6:
             m.menuOpen = false; turnOffController(); hide()
             let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/bin/pmset"); p.arguments = ["sleepnow"]; try? p.run()
         default: break
@@ -728,10 +955,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+// --addons-toggle <bundle id> <mod folder or cheat name>: switches one on or off, as A does on the screen (for scripts)
+if let i = CommandLine.arguments.firstIndex(of: "--addons-toggle"), i + 2 < CommandLine.arguments.count {
+    if let st = Addons(CommandLine.arguments[i + 1]) {
+        var l = st.load()
+        if let k = l.firstIndex(where: { $0.key == CommandLine.arguments[i + 2] }) { l[k].on.toggle(); try? st.save(l); print("\(l[k].key): \(l[k].on ? "on" : "off")") }
+        else { print("not found: \(CommandLine.arguments[i + 2])") }
+    }
+    exit(0)
+}
+// --addons-resave <bundle id>: reads the game's mods and cheats and writes them back unchanged (a check that saving keeps the files as they are)
+if let i = CommandLine.arguments.firstIndex(of: "--addons-resave"), i + 1 < CommandLine.arguments.count {
+    if let st = Addons(CommandLine.arguments[i + 1]) { let l = st.load(); try? st.save(l); print("\(l.filter { $0.on }.count) of \(l.count) on") }
+    exit(0)
+}
 if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLine.arguments.count { MainActor.assumeIsolated {
     let m = Model(); m.scan(); m.readBattery(); m.controller = "Xbox Wireless Controller"; m.sel = min(1, max(0, m.games.count - 1))
     if CommandLine.arguments.contains("--menu") { m.menuOpen = true; m.menuSel = 1 }
     if CommandLine.arguments.contains("--intro") { m.logo = true; m.logoIn = true }
+    if let j = CommandLine.arguments.firstIndex(of: "--addons"), j + 1 < CommandLine.arguments.count,
+       let k = m.games.firstIndex(where: { $0.id == CommandLine.arguments[j + 1] }) {
+        m.sel = k; m.addons = Addons(m.games[k].id)?.load() ?? []; m.addonsSel = 1; m.addonsOpen = true
+    }
     let r = ImageRenderer(content: HomeView(m: m, snapshot: true).frame(width: 1920, height: 1080).environment(\.colorScheme, .dark))
     r.scale = 1
     if let img = r.nsImage, let t = img.tiffRepresentation, let rep = NSBitmapImageRep(data: t), let png = rep.representation(using: .png, properties: [:]) {
