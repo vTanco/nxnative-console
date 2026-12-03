@@ -34,37 +34,43 @@ let strings: [String: [String: String]] = [
            "m2": "Swap the A and B buttons", "m3": "Exit to the desktop", "m4": "Put the Mac to sleep", "m5": "Turn off the controller and exit",
            "m6": "Mods and cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "No mods or cheats for this game", "nextStart": "Changes apply the next time the game starts", "onOff": "A: on / off", "on": "On", "off": "Off", "saveFailed": "Could not save the change",
            "m7": "Game settings", "m8": "Change player", "player": "Player %d", "players": "Who is playing?", "minutes": "%d min played", "hours": "%d h %d min played", "basic": "Settings", "advanced": "More settings", "change": "◀ ▶: change", "choose": "◀ ▶ and A: choose", "noSettings": "This game has no settings to change here", "needs": "needs %@",
-           "sound": "Sound", "display": "TV picture", "pads": "Controllers", "musicOn": "Background music: on", "musicOff": "Background music: off", "volume": "Volume", "noVolume": "This output has no volume control", "leaveAudio": "Leave it as it is", "autoTV": "The TV when one is plugged in", "addPad": "Add a controller", "searching": "Looking for controllers…", "pairHelp": "Put the controller in pairing mode: DualShock 4, hold Share and PS; DualSense, Create and PS; Xbox, the pair button; Switch Pro, the sync button", "pairing": "Pairing…", "paired": "Paired: %@", "pairFailed": "Could not pair %@", "noneFound": "No controller found: try again", "keepMode": "Does it look right? A keeps it (%d s)", "reverted": "Back to the previous mode", "btOff": "Bluetooth is off", "current": "now", "noTV": "No TV or monitor plugged in", "volHint": "L1 R1", "choose1": "A: choose"],
+           "sound": "Sound", "display": "TV picture", "pads": "Controllers", "musicOn": "Background music: on", "musicOff": "Background music: off", "volume": "Volume", "noVolume": "This output has no volume control", "leaveAudio": "Leave it as it is", "autoTV": "The TV when one is plugged in", "addPad": "Add a controller", "searching": "Looking for controllers…", "pairHelp": "Put the controller in pairing mode: DualShock 4, hold Share and PS; DualSense, Create and PS; Xbox, the pair button; Switch Pro, the sync button", "pairing": "Pairing…", "paired": "Paired: %@", "pairFailed": "Could not pair %@", "noneFound": "No controller found: try again", "keepMode": "Does it look right? A keeps it (%d s)", "reverted": "Back to the previous mode", "btOff": "Bluetooth is off", "current": "now", "noTV": "No TV or monitor plugged in", "volHint": "L1 R1", "choose1": "A: choose",
+           "hqHold": "Keep holding to quit", "hqTitle": "Quit %@?", "hqLost": "Unsaved progress will be lost.", "hqQuit": "Quit", "hqCancel": "Keep playing"],
     "es": ["noGames": "No hay juegos en Aplicaciones", "connect": "Conecta un mando", "play": "Jugar", "options": "Opciones",
            "homeHint": "Mantener en el juego: volver aquí", "close": "B: cerrar", "m0": "Jugar con los ajustes del juego", "m1": "Actualizar la lista",
            "m2": "Intercambiar los botones A y B", "m3": "Salir al escritorio", "m4": "Poner el Mac en reposo", "m5": "Apagar el mando y salir",
            "m6": "Mods y trucos", "mods": "Mods", "cheats": "Trucos", "noAddons": "Este juego no tiene mods ni trucos", "nextStart": "Los cambios se aplican la próxima vez que abras el juego", "onOff": "A: activar / desactivar", "on": "Sí", "off": "No", "saveFailed": "No se pudo guardar el cambio",
            "m7": "Ajustes del juego", "m8": "Cambiar de jugador", "player": "Jugador %d", "players": "¿Quién juega?", "minutes": "%d min jugados", "hours": "%d h %d min jugadas", "basic": "Ajustes", "advanced": "Más ajustes", "change": "◀ ▶: cambiar", "choose": "◀ ▶ y A: elegir", "noSettings": "Este juego no tiene ajustes que cambiar aquí", "needs": "necesita %@",
-           "sound": "Sonido", "display": "Pantalla de la tele", "pads": "Mandos", "musicOn": "Música de fondo: sí", "musicOff": "Música de fondo: no", "volume": "Volumen", "noVolume": "Esta salida no deja cambiar el volumen", "leaveAudio": "Dejarlo como esté", "autoTV": "La tele cuando esté conectada", "addPad": "Añadir un mando", "searching": "Buscando mandos…", "pairHelp": "Pon el mando en modo emparejamiento: DualShock 4, mantén Share y PS; DualSense, Crear y PS; Xbox, el botón de emparejar; Switch Pro, el botón de sincronizar", "pairing": "Emparejando…", "paired": "Emparejado: %@", "pairFailed": "No se pudo emparejar %@", "noneFound": "No se encontró ningún mando: vuelve a probar", "keepMode": "¿Se ve bien? A para mantenerlo (%d s)", "reverted": "Vuelto al modo anterior", "btOff": "El Bluetooth está apagado", "current": "ahora", "noTV": "No hay ninguna tele ni monitor conectado", "volHint": "L1 R1", "choose1": "A: elegir"],
+           "sound": "Sonido", "display": "Pantalla de la tele", "pads": "Mandos", "musicOn": "Música de fondo: sí", "musicOff": "Música de fondo: no", "volume": "Volumen", "noVolume": "Esta salida no deja cambiar el volumen", "leaveAudio": "Dejarlo como esté", "autoTV": "La tele cuando esté conectada", "addPad": "Añadir un mando", "searching": "Buscando mandos…", "pairHelp": "Pon el mando en modo emparejamiento: DualShock 4, mantén Share y PS; DualSense, Crear y PS; Xbox, el botón de emparejar; Switch Pro, el botón de sincronizar", "pairing": "Emparejando…", "paired": "Emparejado: %@", "pairFailed": "No se pudo emparejar %@", "noneFound": "No se encontró ningún mando: vuelve a probar", "keepMode": "¿Se ve bien? A para mantenerlo (%d s)", "reverted": "Vuelto al modo anterior", "btOff": "El Bluetooth está apagado", "current": "ahora", "noTV": "No hay ninguna tele ni monitor conectado", "volHint": "L1 R1", "choose1": "A: elegir",
+           "hqHold": "Mantén pulsado para salir", "hqTitle": "¿Salir de %@?", "hqLost": "Se perderá lo que no hayas guardado.", "hqQuit": "Salir", "hqCancel": "Seguir jugando"],
     "fr": ["noGames": "Aucun jeu dans Applications", "connect": "Connectez une manette", "play": "Jouer", "options": "Options",
            "homeHint": "Maintenir en jeu : revenir ici", "close": "B : fermer", "m0": "Jouer avec les réglages du jeu", "m1": "Actualiser la liste",
            "m2": "Inverser les boutons A et B", "m3": "Quitter vers le bureau", "m4": "Suspendre le Mac", "m5": "Éteindre la manette et quitter",
            "m6": "Mods et codes", "mods": "Mods", "cheats": "Codes", "noAddons": "Aucun mod ni code pour ce jeu", "nextStart": "Les changements s'appliquent au prochain lancement du jeu", "onOff": "A : activer / désactiver", "on": "Oui", "off": "Non", "saveFailed": "Impossible d'enregistrer le changement",
            "m7": "Réglages du jeu", "m8": "Changer de joueur", "player": "Joueur %d", "players": "Qui joue ?", "minutes": "%d min de jeu", "hours": "%d h %d min de jeu", "basic": "Réglages", "advanced": "Plus de réglages", "change": "◀ ▶ : changer", "choose": "◀ ▶ et A : choisir", "noSettings": "Aucun réglage à changer ici pour ce jeu", "needs": "requiert %@",
-           "sound": "Son", "display": "Image de la télé", "pads": "Manettes", "musicOn": "Musique de fond : oui", "musicOff": "Musique de fond : non", "volume": "Volume", "noVolume": "Cette sortie n'a pas de réglage de volume", "leaveAudio": "Laisser tel quel", "autoTV": "La télé quand elle est branchée", "addPad": "Ajouter une manette", "searching": "Recherche de manettes…", "pairHelp": "Mettez la manette en mode association : DualShock 4, Share et PS ; DualSense, Créer et PS ; Xbox, le bouton d'association ; Switch Pro, le bouton de synchronisation", "pairing": "Association…", "paired": "Associée : %@", "pairFailed": "Impossible d'associer %@", "noneFound": "Aucune manette trouvée : réessayez", "keepMode": "L'image est bonne ? A pour garder (%d s)", "reverted": "Retour au mode précédent", "btOff": "Le Bluetooth est désactivé", "current": "actuel", "noTV": "Aucune télé ni écran branché", "volHint": "L1 R1", "choose1": "A : choisir"],
+           "sound": "Son", "display": "Image de la télé", "pads": "Manettes", "musicOn": "Musique de fond : oui", "musicOff": "Musique de fond : non", "volume": "Volume", "noVolume": "Cette sortie n'a pas de réglage de volume", "leaveAudio": "Laisser tel quel", "autoTV": "La télé quand elle est branchée", "addPad": "Ajouter une manette", "searching": "Recherche de manettes…", "pairHelp": "Mettez la manette en mode association : DualShock 4, Share et PS ; DualSense, Créer et PS ; Xbox, le bouton d'association ; Switch Pro, le bouton de synchronisation", "pairing": "Association…", "paired": "Associée : %@", "pairFailed": "Impossible d'associer %@", "noneFound": "Aucune manette trouvée : réessayez", "keepMode": "L'image est bonne ? A pour garder (%d s)", "reverted": "Retour au mode précédent", "btOff": "Le Bluetooth est désactivé", "current": "actuel", "noTV": "Aucune télé ni écran branché", "volHint": "L1 R1", "choose1": "A : choisir",
+           "hqHold": "Maintenez pour quitter", "hqTitle": "Quitter %@ ?", "hqLost": "La progression non sauvegardée sera perdue.", "hqQuit": "Quitter", "hqCancel": "Continuer à jouer"],
     "de": ["noGames": "Keine Spiele in Programme", "connect": "Controller verbinden", "play": "Spielen", "options": "Optionen",
            "homeHint": "Im Spiel halten: hierher zurück", "close": "B: schließen", "m0": "Mit den Spieleinstellungen spielen", "m1": "Liste aktualisieren",
            "m2": "Tasten A und B tauschen", "m3": "Zum Schreibtisch", "m4": "Mac in den Ruhezustand", "m5": "Controller ausschalten und beenden",
            "m6": "Mods und Cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "Keine Mods oder Cheats für dieses Spiel", "nextStart": "Änderungen gelten beim nächsten Spielstart", "onOff": "A: ein / aus", "on": "Ein", "off": "Aus", "saveFailed": "Änderung konnte nicht gespeichert werden",
            "m7": "Spieleinstellungen", "m8": "Spieler wechseln", "player": "Spieler %d", "players": "Wer spielt?", "minutes": "%d Min. gespielt", "hours": "%d Std. %d Min. gespielt", "basic": "Einstellungen", "advanced": "Weitere Einstellungen", "change": "◀ ▶: ändern", "choose": "◀ ▶ und A: wählen", "noSettings": "Für dieses Spiel gibt es hier keine Einstellungen", "needs": "braucht %@",
-           "sound": "Ton", "display": "Fernsehbild", "pads": "Controller", "musicOn": "Hintergrundmusik: an", "musicOff": "Hintergrundmusik: aus", "volume": "Lautstärke", "noVolume": "Diese Ausgabe hat keine Lautstärkeregelung", "leaveAudio": "So lassen", "autoTV": "Der Fernseher, wenn verbunden", "addPad": "Controller hinzufügen", "searching": "Suche Controller…", "pairHelp": "Controller in den Kopplungsmodus bringen: DualShock 4, Share und PS halten; DualSense, Create und PS; Xbox, die Kopplungstaste; Switch Pro, die Sync-Taste", "pairing": "Koppeln…", "paired": "Gekoppelt: %@", "pairFailed": "%@ konnte nicht gekoppelt werden", "noneFound": "Kein Controller gefunden: erneut versuchen", "keepMode": "Sieht es gut aus? A behält es (%d s)", "reverted": "Zurück zum vorherigen Modus", "btOff": "Bluetooth ist aus", "current": "jetzt", "noTV": "Kein Fernseher oder Monitor verbunden", "volHint": "L1 R1", "choose1": "A: wählen"],
+           "sound": "Ton", "display": "Fernsehbild", "pads": "Controller", "musicOn": "Hintergrundmusik: an", "musicOff": "Hintergrundmusik: aus", "volume": "Lautstärke", "noVolume": "Diese Ausgabe hat keine Lautstärkeregelung", "leaveAudio": "So lassen", "autoTV": "Der Fernseher, wenn verbunden", "addPad": "Controller hinzufügen", "searching": "Suche Controller…", "pairHelp": "Controller in den Kopplungsmodus bringen: DualShock 4, Share und PS halten; DualSense, Create und PS; Xbox, die Kopplungstaste; Switch Pro, die Sync-Taste", "pairing": "Koppeln…", "paired": "Gekoppelt: %@", "pairFailed": "%@ konnte nicht gekoppelt werden", "noneFound": "Kein Controller gefunden: erneut versuchen", "keepMode": "Sieht es gut aus? A behält es (%d s)", "reverted": "Zurück zum vorherigen Modus", "btOff": "Bluetooth ist aus", "current": "jetzt", "noTV": "Kein Fernseher oder Monitor verbunden", "volHint": "L1 R1", "choose1": "A: wählen",
+           "hqHold": "Gedrückt halten zum Beenden", "hqTitle": "%@ beenden?", "hqLost": "Nicht gespeicherter Fortschritt geht verloren.", "hqQuit": "Beenden", "hqCancel": "Weiterspielen"],
     "it": ["noGames": "Nessun gioco in Applicazioni", "connect": "Collega un controller", "play": "Gioca", "options": "Opzioni",
            "homeHint": "Tieni premuto nel gioco: torna qui", "close": "B: chiudi", "m0": "Gioca con le impostazioni del gioco", "m1": "Aggiorna l'elenco",
            "m2": "Scambia i pulsanti A e B", "m3": "Esci alla scrivania", "m4": "Metti il Mac in stop", "m5": "Spegni il controller ed esci",
            "m6": "Mod e trucchi", "mods": "Mod", "cheats": "Trucchi", "noAddons": "Nessuna mod o trucco per questo gioco", "nextStart": "Le modifiche valgono dal prossimo avvio del gioco", "onOff": "A: attiva / disattiva", "on": "Sì", "off": "No", "saveFailed": "Impossibile salvare la modifica",
            "m7": "Impostazioni del gioco", "m8": "Cambia giocatore", "player": "Giocatore %d", "players": "Chi gioca?", "minutes": "%d min di gioco", "hours": "%d h %d min di gioco", "basic": "Impostazioni", "advanced": "Altre impostazioni", "change": "◀ ▶: cambia", "choose": "◀ ▶ e A: scegli", "noSettings": "Nessuna impostazione da cambiare qui", "needs": "richiede %@",
-           "sound": "Audio", "display": "Immagine della TV", "pads": "Controller", "musicOn": "Musica di sottofondo: sì", "musicOff": "Musica di sottofondo: no", "volume": "Volume", "noVolume": "Questa uscita non ha il controllo del volume", "leaveAudio": "Lascia com'è", "autoTV": "La TV quando è collegata", "addPad": "Aggiungi un controller", "searching": "Ricerca controller…", "pairHelp": "Metti il controller in abbinamento: DualShock 4, tieni Share e PS; DualSense, Crea e PS; Xbox, il tasto di abbinamento; Switch Pro, il tasto sync", "pairing": "Abbinamento…", "paired": "Abbinato: %@", "pairFailed": "Impossibile abbinare %@", "noneFound": "Nessun controller trovato: riprova", "keepMode": "Si vede bene? A per tenerlo (%d s)", "reverted": "Tornato alla modalità precedente", "btOff": "Il Bluetooth è spento", "current": "ora", "noTV": "Nessuna TV o monitor collegato", "volHint": "L1 R1", "choose1": "A: scegli"],
+           "sound": "Audio", "display": "Immagine della TV", "pads": "Controller", "musicOn": "Musica di sottofondo: sì", "musicOff": "Musica di sottofondo: no", "volume": "Volume", "noVolume": "Questa uscita non ha il controllo del volume", "leaveAudio": "Lascia com'è", "autoTV": "La TV quando è collegata", "addPad": "Aggiungi un controller", "searching": "Ricerca controller…", "pairHelp": "Metti il controller in abbinamento: DualShock 4, tieni Share e PS; DualSense, Crea e PS; Xbox, il tasto di abbinamento; Switch Pro, il tasto sync", "pairing": "Abbinamento…", "paired": "Abbinato: %@", "pairFailed": "Impossibile abbinare %@", "noneFound": "Nessun controller trovato: riprova", "keepMode": "Si vede bene? A per tenerlo (%d s)", "reverted": "Tornato alla modalità precedente", "btOff": "Il Bluetooth è spento", "current": "ora", "noTV": "Nessuna TV o monitor collegato", "volHint": "L1 R1", "choose1": "A: scegli",
+           "hqHold": "Tieni premuto per uscire", "hqTitle": "Uscire da %@?", "hqLost": "I progressi non salvati andranno persi.", "hqQuit": "Esci", "hqCancel": "Continua a giocare"],
     "pt": ["noGames": "Nenhum jogo em Aplicativos", "connect": "Conecte um controle", "play": "Jogar", "options": "Opções",
            "homeHint": "Segure no jogo: voltar aqui", "close": "B: fechar", "m0": "Jogar com os ajustes do jogo", "m1": "Atualizar a lista",
            "m2": "Trocar os botões A e B", "m3": "Sair para a mesa", "m4": "Colocar o Mac em repouso", "m5": "Desligar o controle e sair",
            "m6": "Mods e truques", "mods": "Mods", "cheats": "Truques", "noAddons": "Nenhum mod ou truque para este jogo", "nextStart": "As mudanças valem na próxima vez que o jogo abrir", "onOff": "A: ligar / desligar", "on": "Sim", "off": "Não", "saveFailed": "Não foi possível salvar a mudança",
            "m7": "Ajustes do jogo", "m8": "Trocar de jogador", "player": "Jogador %d", "players": "Quem vai jogar?", "minutes": "%d min jogados", "hours": "%d h %d min jogadas", "basic": "Ajustes", "advanced": "Mais ajustes", "change": "◀ ▶: mudar", "choose": "◀ ▶ e A: escolher", "noSettings": "Este jogo não tem ajustes para mudar aqui", "needs": "precisa de %@",
-           "sound": "Som", "display": "Imagem da TV", "pads": "Controles", "musicOn": "Música de fundo: sim", "musicOff": "Música de fundo: não", "volume": "Volume", "noVolume": "Esta saída não permite mudar o volume", "leaveAudio": "Deixar como está", "autoTV": "A TV quando estiver ligada", "addPad": "Adicionar um controle", "searching": "Procurando controles…", "pairHelp": "Coloque o controle em modo de pareamento: DualShock 4, segure Share e PS; DualSense, Criar e PS; Xbox, o botão de parear; Switch Pro, o botão de sincronizar", "pairing": "Pareando…", "paired": "Pareado: %@", "pairFailed": "Não foi possível parear %@", "noneFound": "Nenhum controle encontrado: tente de novo", "keepMode": "Está bom? A para manter (%d s)", "reverted": "De volta ao modo anterior", "btOff": "O Bluetooth está desligado", "current": "agora", "noTV": "Nenhuma TV ou monitor ligado", "volHint": "L1 R1", "choose1": "A: escolher"],
+           "sound": "Som", "display": "Imagem da TV", "pads": "Controles", "musicOn": "Música de fundo: sim", "musicOff": "Música de fundo: não", "volume": "Volume", "noVolume": "Esta saída não permite mudar o volume", "leaveAudio": "Deixar como está", "autoTV": "A TV quando estiver ligada", "addPad": "Adicionar um controle", "searching": "Procurando controles…", "pairHelp": "Coloque o controle em modo de pareamento: DualShock 4, segure Share e PS; DualSense, Criar e PS; Xbox, o botão de parear; Switch Pro, o botão de sincronizar", "pairing": "Pareando…", "paired": "Pareado: %@", "pairFailed": "Não foi possível parear %@", "noneFound": "Nenhum controle encontrado: tente de novo", "keepMode": "Está bom? A para manter (%d s)", "reverted": "De volta ao modo anterior", "btOff": "O Bluetooth está desligado", "current": "agora", "noTV": "Nenhuma TV ou monitor ligado", "volHint": "L1 R1", "choose1": "A: escolher",
+           "hqHold": "Segure para sair", "hqTitle": "Sair de %@?", "hqLost": "O progresso não salvo será perdido.", "hqQuit": "Sair", "hqCancel": "Continuar jogando"],
 ]
 let lang: String = {
     let a = CommandLine.arguments
@@ -474,7 +480,8 @@ final class Ambient {
             try? self.engine.start()   // the output moved (the TV, AirPods): carry on there
         }
     }
-    func play() { guard !playing else { return }; playing = true; engine.mainMixerNode.outputVolume = 1; try? engine.start() }
+    var gain: Float = 1 { didSet { engine.mainMixerNode.outputVolume = gain } }
+    func play() { guard !playing else { return }; playing = true; engine.mainMixerNode.outputVolume = gain; try? engine.start() }
     func stop() { guard playing else { return }; playing = false; engine.pause() }
 }
 
@@ -510,6 +517,7 @@ final class Model: ObservableObject {
     @Published var playersOpen = false    // who is playing
     @Published var playersSel = 0
     @Published var player = UserDefaults.standard.integer(forKey: "player") { didSet { UserDefaults.standard.set(player, forKey: "player") } }
+    @Published var quitName: String?      // asking whether to quit this game (HOME in a game that macOS kept)
     @Published var listOpen: ListKind?    // sound, TV picture or controllers
     @Published var listItems: [ListItem] = []
     @Published var listSel = 0
@@ -630,6 +638,7 @@ struct HomeView: View {
                 if m.playersOpen { playersView(H).transition(.opacity) }
                 if m.listOpen != nil { listView(H).transition(.opacity) }
                 if m.volumeShown { volumeView(H).transition(.opacity) }
+                if let q = m.quitName { quitView(q, H).transition(.opacity) }
             }
             .animation(.easeOut(duration: 0.35), value: m.sel)
             .animation(.easeOut(duration: 0.2), value: m.menuOpen)
@@ -955,6 +964,22 @@ struct HomeView: View {
         }
     }
 
+    func quitView(_ name: String, _ H: CGFloat) -> some View {
+        panel(H) {
+            HStack(spacing: H * 0.02) {
+                if m.games.indices.contains(m.sel) { Image(nsImage: m.games[m.sel].icon).resizable().interpolation(.high).frame(width: H * 0.07, height: H * 0.07).clipShape(RoundedRectangle(cornerRadius: H * 0.01)) }
+                Text(String(format: L("hqTitle"), name)).font(font(H * 0.038, .bold)).foregroundColor(.white).lineLimit(2).frame(maxWidth: H * 0.95, alignment: .leading)
+            }
+            .padding(.bottom, H * 0.01)
+            Text(L("hqLost")).font(font(H * 0.027)).foregroundColor(Color(white: 0.8)).padding(.bottom, H * 0.02)
+            HStack(spacing: H * 0.04) {
+                HStack(spacing: H * 0.01) { Image(systemName: "a.circle.fill"); Text(L("hqQuit")) }
+                HStack(spacing: H * 0.01) { Image(systemName: "b.circle.fill"); Text(L("hqCancel")) }
+            }
+            .font(font(H * 0.028, .medium)).foregroundColor(.white)
+        }
+    }
+
     func volumeView(_ H: CGFloat) -> some View {
         VStack {
             HStack(spacing: H * 0.02) {
@@ -1099,8 +1124,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                   UserDefaults.standard.object(forKey: "replaceGamesApp") as? Bool ?? true else { return }
             self.log("Games app opened: closing it")
             app.forceTerminate()
-            let gameRunning = NSWorkspace.shared.runningApplications.contains { isGame($0.bundleIdentifier) }
-            if self.running == nil && !gameRunning { self.show(intro: !self.window.isVisible) }
+            let games = NSWorkspace.shared.runningApplications.filter { isGame($0.bundleIdentifier) }
+            if self.running == nil && games.isEmpty { self.show(intro: !self.window.isVisible) }
+            else if let g = games.first { self.askQuit(g) }   // HOME in a game, kept by macOS (its Home button setting is "system"): offer to quit the game
         }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil, queue: .main) { [weak self] n in
             guard let self, let app = n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
@@ -1334,9 +1360,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ambient.stop()
         sound("Pop")
         let cfg = NSWorkspace.OpenConfiguration(); cfg.activates = true
+        var env: [String: String] = [:]
+        // The game's own hold-HOME-to-quit prompt in the Mac's language (docs/frontends.md: one text per line, in this order)
+        env["DM_HOME_QUIT_TEXT"] = [L("hqHold"), String(format: L("hqTitle"), g.name), L("hqLost"), L("hqQuit"), L("hqCancel")].joined(separator: "\n")
+        cfg.environment = env
         if let save = saveFolder(g, player: m.player) {   // players 2 to 4: their own save folder, which the launcher keeps over its own
             try? FileManager.default.createDirectory(at: save, withIntermediateDirectories: true)
-            cfg.environment = ["DM_SAVE": save.path]
+            env["DM_SAVE"] = save.path; cfg.environment = env
             log("\(g.name) as \(playerName(m.player)): saves in \(save.path)")
         }
         NSWorkspace.shared.openApplication(at: g.url, configuration: cfg) { [weak self] _, err in
@@ -1352,6 +1382,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if id.hasPrefix(gamePrefix) { setSettingsWindow(id, shown: nil) }   // opened from Finder, the game shows its settings window again
         running = nil
         show(intro: false)
+    }
+
+    // The question over a game: A quits it (and this screen comes back), B goes back to it
+    var quitTarget: NSRunningApplication?
+    func askQuit(_ g: NSRunningApplication) {
+        quitTarget = g
+        let name = g.localizedName ?? "?"
+        log("HOME in \(name): asking to quit")
+        let keepSel = m.sel
+        showOver()
+        m.sel = m.games.firstIndex(where: { $0.id == g.bundleIdentifier }) ?? keepSel
+        m.quitName = name
+    }
+    func showOver() {   // this screen over the game, without the opening
+        NSApp.setActivationPolicy(.regular); place()
+        window.level = .floating; window.makeKeyAndOrderFront(nil); window.orderFrontRegardless()
+        NSApp.activate(ignoringOtherApps: true)
+        m.revealed = true; m.logo = false; m.menuOpen = false; m.addonsOpen = false; m.settingsOpen = false; m.playersOpen = false; m.listOpen = nil
+        setCursorHidden(true)
+    }
+    func answerQuit(_ quit: Bool) {
+        guard let g = quitTarget else { m.quitName = nil; return }
+        quitTarget = nil; m.quitName = nil
+        if quit { log("quitting \(g.localizedName ?? "?")"); homeHeld() }
+        else { log("back to \(g.localizedName ?? "?")"); hide(); g.activate(options: [.activateAllWindows]) }
     }
 
     func homeHeld() {   // quit the game in front (⌘Q, so the game can close cleanly), then this screen comes back
@@ -1370,8 +1425,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // NSSound(named:) is one shared sound: play() while it still plays does nothing (every other move was silent), so it is restarted
     // On the audio queue too: a sound played while the output is moving to the TV waits for coreaudiod, and on the main thread that wait
     // was the freeze; queued behind the move, it plays once the TV is ready
+    // Console's own sounds keep the same loudness whatever the Mac's volume (which L1 / R1 change): played louder when the Mac is quieter,
+    // as far as full scale allows (at a very low Mac volume they get quiet too, and at 0 silent)
+    var sysVolume: Float?          // the Mac's volume, read when it changes here and every few seconds
+    func fixedGain(_ base: Float) -> Float {
+        guard let v = sysVolume else { return base }
+        return min(1, base * 0.5 / max(v, 0.02))
+    }
     func sound(_ name: String) {
-        audioQueue.async { if let s = NSSound(named: NSSound.Name(name)) { s.volume = 0.25; s.stop(); s.play() } }
+        let g = fixedGain(0.25)
+        audioQueue.async { if let s = NSSound(named: NSSound.Name(name)) { s.volume = g; s.stop(); s.play() } }
     }
 
     func poll() {
@@ -1383,6 +1446,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if Int(now.timeIntervalSince1970) % 30 == 0 { m.readBattery() }
             if Int(now.timeIntervalSince1970) % 10 == 0 { readPadBattery(GCController.controllers().first(where: { $0.extendedGamepad != nil })) }
             if m.volumeShown, now > volHideAt { m.volumeShown = false }
+            if window.isVisible, Int(now.timeIntervalSince1970) % 3 == 0 { sysVolume = outputVolume(); ambient.gain = fixedGain(1) }   // changed from the keyboard or elsewhere
             if let p = pendingMode {   // the TV mode just chosen: counting down to the one before
                 let left = Int(p.2.timeIntervalSince(now).rounded(.up))
                 if left <= 0 { revertMode() } else { m.listNote = String(format: L("keepMode"), left) }
@@ -1419,6 +1483,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         defer { prevA = a; prevB = b; prevMenu = menu; prevY = yb; prevX = xb; prevView = view }
         // While this screen shows, the controller drives it whether or not macOS made this app the active one: an app that comes up by
         // itself (a controller connecting) is not always let in front, and the controller's input reaches it in the background anyway.
+        if m.quitName != nil, window.isVisible {   // the question over a game
+            if a && !prevA { answerQuit(true) }
+            if b && !prevB { answerQuit(false) }
+            return
+        }
         guard window.isVisible, running == nil, !m.logo else { lastDir = 0; return }
         let x = pad.dpad.xAxis.value + pad.leftThumbstick.xAxis.value, y = pad.dpad.yAxis.value + pad.leftThumbstick.yAxis.value
         var dir = 0
@@ -1526,6 +1595,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: sound, volume, TV picture, controllers
 
     func updateMusic() {
+        sysVolume = outputVolume(); ambient.gain = fixedGain(1)
         if m.musicOn && window.isVisible && running == nil { ambient.play() } else { ambient.stop() }
     }
 
@@ -1534,6 +1604,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let v = outputVolume() {
             let n = (min(max(v + Float(dir) * 0.0625, 0), 1) * 16).rounded() / 16
             m.volumeFixed = !setOutputVolume(n); m.volume = outputVolume() ?? n
+            sysVolume = m.volume; ambient.gain = fixedGain(1)
             if !m.volumeFixed { sound("Tink") }
         } else { m.volumeFixed = true }
         m.volumeShown = true; volHideAt = Date().addingTimeInterval(1.5)
@@ -1730,6 +1801,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLi
         d.refreshList(); m.listOpen = d.m.listOpen; m.listItems = d.m.listItems; m.listSel = 1
     }
     if CommandLine.arguments.contains("--volume") { m.volume = 0.6; m.volumeShown = true }
+    if CommandLine.arguments.contains("--quit"), let g = m.games.first { m.sel = 0; m.quitName = g.name }
     m.padBattery = 80
     let r = ImageRenderer(content: HomeView(m: m, snapshot: true).frame(width: 1920, height: 1080).environment(\.colorScheme, .dark))
     r.scale = 1
