@@ -13,6 +13,10 @@
 - **Game settings with the controller.** Press X on a game for its launch settings (frame rate, console mode, language, display mode, rumble, upscaling and the rest its settings window offers) and change them with ◀ ▶. They are saved where the game's own settings window keeps them, so both always agree.
 - **Players.** Four players, each with their own saves: press Share / View / − (or choose **Change player** in the options) and pick who is playing. Player 1 plays with the game's usual save, the one a start from Finder uses; players 2 to 4 get their own.
 - **Time played and the controller's battery.** The selected game shows how long it has been played (started from Console or from Finder), and the top bar shows the controller's battery next to the Mac's. A DualShock 4 on Bluetooth reports its battery only once it is asked for its full data reports, so Console asks it when it connects (which also gives macOS its motion sensors).
+- **Sound from the couch.** Choose where the sound goes in **Sound**: the TV when one is plugged in, any output by name (the Mac's speakers, the TV, AirPods...) or as it is. L1 and R1 turn the Mac's volume down and up on the home screen, with a bar on screen.
+- **The TV's picture.** **TV picture** lists the TV's resolutions and refresh rates (120 Hz on a TV and cable that do it). A new mode goes back to the one before after 15 seconds unless you keep it with A, so a mode the TV cannot show puts nothing at risk.
+- **Controllers.** **Controllers** lists the connected ones with their battery, and **Add a controller** pairs a new one over Bluetooth without a mouse: put it in pairing mode, pick it from the list.
+- **A living home screen.** The selected game's cover, blurred, fills the background and fades from one game to the next. **Background music** (off by default) plays a soft ambient pad made on the fly while Console is on screen.
 - **Mods and cheats from the couch.** Press Y on a game to see its mods and cheats and switch each one on or off with A. Console writes what nxnative reads at the game's next start, so the change applies the next time you play.
 - **Turns the controller off.** Choose **Turn off the controller and exit** (or put the Mac to sleep from the options) and the Bluetooth controller goes to sleep.
 - **Sound where you want it.** When Console comes up with a TV plugged in (HDMI, or DisplayPort through a USB-C dock), the TV becomes the Mac's sound output. Some docks pass no sound to the TV, and macOS often moves the output to the TV by itself: `defaults write io.github.vtanco.console audioOutput -string mac` keeps it on the Mac's own speakers instead, and `off` leaves it as it is.
@@ -58,6 +62,7 @@ To update, run `git pull` and `./install.sh` again. To remove it, run `./uninsta
 | X (□ on PlayStation, Y on Nintendo) | X | Settings of the selected game; ◀ ▶ change one |
 | Y (△ on PlayStation, X on Nintendo) | Y | Mods and cheats of the selected game |
 | Share / View / − | P | Who is playing |
+| L1 / R1 | − / = | Volume down / up |
 | + (Menu / Options) | Tab | Options |
 | B | Esc | Close the options or a panel |
 | Hold HOME in a game | | Quit the game and come back |
@@ -66,7 +71,7 @@ To update, run `git pull` and `./install.sh` again. To remove it, run `./uninsta
 
 On Nintendo controllers, A is the right-hand button, as on the Switch; on others it is the bottom one. If they come out swapped, choose **Swap the A and B buttons** in the options.
 
-**Options:** game settings, mods and cheats, change player, play with the game's settings window (to change resolution, frame rate and so on before playing), refresh the list, swap A and B, exit to the desktop, turn off the controller and exit, put the Mac to sleep (which turns the controller off too).
+**Options:** game settings, mods and cheats, change player, sound, TV picture, controllers, background music, play with the game's settings window (to change resolution, frame rate and so on before playing), refresh the list, swap A and B, exit to the desktop, turn off the controller and exit, put the Mac to sleep (which turns the controller off too).
 
 Turning the controller off closes its Bluetooth connection, so the first time macOS asks to let Console use Bluetooth. A USB controller stays on.
 

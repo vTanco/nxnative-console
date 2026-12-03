@@ -11,6 +11,9 @@ import IOKit.hid
 import IOBluetooth
 import ApplicationServices
 import CoreAudio
+import AudioToolbox
+import AVFoundation
+import CoreImage
 
 let cyan = Color(red: 0.0, green: 0.76, blue: 0.89)
 let gamePrefix = "org.nxnative."
@@ -30,32 +33,38 @@ let strings: [String: [String: String]] = [
            "homeHint": "Hold in a game: back here", "close": "B: close", "m0": "Play with the game's settings", "m1": "Refresh the list",
            "m2": "Swap the A and B buttons", "m3": "Exit to the desktop", "m4": "Put the Mac to sleep", "m5": "Turn off the controller and exit",
            "m6": "Mods and cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "No mods or cheats for this game", "nextStart": "Changes apply the next time the game starts", "onOff": "A: on / off", "on": "On", "off": "Off", "saveFailed": "Could not save the change",
-           "m7": "Game settings", "m8": "Change player", "player": "Player %d", "players": "Who is playing?", "minutes": "%d min played", "hours": "%d h %d min played", "basic": "Settings", "advanced": "More settings", "change": "◀ ▶: change", "choose": "◀ ▶ and A: choose", "noSettings": "This game has no settings to change here", "needs": "needs %@"],
+           "m7": "Game settings", "m8": "Change player", "player": "Player %d", "players": "Who is playing?", "minutes": "%d min played", "hours": "%d h %d min played", "basic": "Settings", "advanced": "More settings", "change": "◀ ▶: change", "choose": "◀ ▶ and A: choose", "noSettings": "This game has no settings to change here", "needs": "needs %@",
+           "sound": "Sound", "display": "TV picture", "pads": "Controllers", "musicOn": "Background music: on", "musicOff": "Background music: off", "volume": "Volume", "noVolume": "This output has no volume control", "leaveAudio": "Leave it as it is", "autoTV": "The TV when one is plugged in", "addPad": "Add a controller", "searching": "Looking for controllers…", "pairHelp": "Put the controller in pairing mode: DualShock 4, hold Share and PS; DualSense, Create and PS; Xbox, the pair button; Switch Pro, the sync button", "pairing": "Pairing…", "paired": "Paired: %@", "pairFailed": "Could not pair %@", "noneFound": "No controller found: try again", "keepMode": "Does it look right? A keeps it (%d s)", "reverted": "Back to the previous mode", "btOff": "Bluetooth is off", "current": "now", "noTV": "No TV or monitor plugged in", "volHint": "L1 R1", "choose1": "A: choose"],
     "es": ["noGames": "No hay juegos en Aplicaciones", "connect": "Conecta un mando", "play": "Jugar", "options": "Opciones",
            "homeHint": "Mantener en el juego: volver aquí", "close": "B: cerrar", "m0": "Jugar con los ajustes del juego", "m1": "Actualizar la lista",
            "m2": "Intercambiar los botones A y B", "m3": "Salir al escritorio", "m4": "Poner el Mac en reposo", "m5": "Apagar el mando y salir",
            "m6": "Mods y trucos", "mods": "Mods", "cheats": "Trucos", "noAddons": "Este juego no tiene mods ni trucos", "nextStart": "Los cambios se aplican la próxima vez que abras el juego", "onOff": "A: activar / desactivar", "on": "Sí", "off": "No", "saveFailed": "No se pudo guardar el cambio",
-           "m7": "Ajustes del juego", "m8": "Cambiar de jugador", "player": "Jugador %d", "players": "¿Quién juega?", "minutes": "%d min jugados", "hours": "%d h %d min jugadas", "basic": "Ajustes", "advanced": "Más ajustes", "change": "◀ ▶: cambiar", "choose": "◀ ▶ y A: elegir", "noSettings": "Este juego no tiene ajustes que cambiar aquí", "needs": "necesita %@"],
+           "m7": "Ajustes del juego", "m8": "Cambiar de jugador", "player": "Jugador %d", "players": "¿Quién juega?", "minutes": "%d min jugados", "hours": "%d h %d min jugadas", "basic": "Ajustes", "advanced": "Más ajustes", "change": "◀ ▶: cambiar", "choose": "◀ ▶ y A: elegir", "noSettings": "Este juego no tiene ajustes que cambiar aquí", "needs": "necesita %@",
+           "sound": "Sonido", "display": "Pantalla de la tele", "pads": "Mandos", "musicOn": "Música de fondo: sí", "musicOff": "Música de fondo: no", "volume": "Volumen", "noVolume": "Esta salida no deja cambiar el volumen", "leaveAudio": "Dejarlo como esté", "autoTV": "La tele cuando esté conectada", "addPad": "Añadir un mando", "searching": "Buscando mandos…", "pairHelp": "Pon el mando en modo emparejamiento: DualShock 4, mantén Share y PS; DualSense, Crear y PS; Xbox, el botón de emparejar; Switch Pro, el botón de sincronizar", "pairing": "Emparejando…", "paired": "Emparejado: %@", "pairFailed": "No se pudo emparejar %@", "noneFound": "No se encontró ningún mando: vuelve a probar", "keepMode": "¿Se ve bien? A para mantenerlo (%d s)", "reverted": "Vuelto al modo anterior", "btOff": "El Bluetooth está apagado", "current": "ahora", "noTV": "No hay ninguna tele ni monitor conectado", "volHint": "L1 R1", "choose1": "A: elegir"],
     "fr": ["noGames": "Aucun jeu dans Applications", "connect": "Connectez une manette", "play": "Jouer", "options": "Options",
            "homeHint": "Maintenir en jeu : revenir ici", "close": "B : fermer", "m0": "Jouer avec les réglages du jeu", "m1": "Actualiser la liste",
            "m2": "Inverser les boutons A et B", "m3": "Quitter vers le bureau", "m4": "Suspendre le Mac", "m5": "Éteindre la manette et quitter",
            "m6": "Mods et codes", "mods": "Mods", "cheats": "Codes", "noAddons": "Aucun mod ni code pour ce jeu", "nextStart": "Les changements s'appliquent au prochain lancement du jeu", "onOff": "A : activer / désactiver", "on": "Oui", "off": "Non", "saveFailed": "Impossible d'enregistrer le changement",
-           "m7": "Réglages du jeu", "m8": "Changer de joueur", "player": "Joueur %d", "players": "Qui joue ?", "minutes": "%d min de jeu", "hours": "%d h %d min de jeu", "basic": "Réglages", "advanced": "Plus de réglages", "change": "◀ ▶ : changer", "choose": "◀ ▶ et A : choisir", "noSettings": "Aucun réglage à changer ici pour ce jeu", "needs": "requiert %@"],
+           "m7": "Réglages du jeu", "m8": "Changer de joueur", "player": "Joueur %d", "players": "Qui joue ?", "minutes": "%d min de jeu", "hours": "%d h %d min de jeu", "basic": "Réglages", "advanced": "Plus de réglages", "change": "◀ ▶ : changer", "choose": "◀ ▶ et A : choisir", "noSettings": "Aucun réglage à changer ici pour ce jeu", "needs": "requiert %@",
+           "sound": "Son", "display": "Image de la télé", "pads": "Manettes", "musicOn": "Musique de fond : oui", "musicOff": "Musique de fond : non", "volume": "Volume", "noVolume": "Cette sortie n'a pas de réglage de volume", "leaveAudio": "Laisser tel quel", "autoTV": "La télé quand elle est branchée", "addPad": "Ajouter une manette", "searching": "Recherche de manettes…", "pairHelp": "Mettez la manette en mode association : DualShock 4, Share et PS ; DualSense, Créer et PS ; Xbox, le bouton d'association ; Switch Pro, le bouton de synchronisation", "pairing": "Association…", "paired": "Associée : %@", "pairFailed": "Impossible d'associer %@", "noneFound": "Aucune manette trouvée : réessayez", "keepMode": "L'image est bonne ? A pour garder (%d s)", "reverted": "Retour au mode précédent", "btOff": "Le Bluetooth est désactivé", "current": "actuel", "noTV": "Aucune télé ni écran branché", "volHint": "L1 R1", "choose1": "A : choisir"],
     "de": ["noGames": "Keine Spiele in Programme", "connect": "Controller verbinden", "play": "Spielen", "options": "Optionen",
            "homeHint": "Im Spiel halten: hierher zurück", "close": "B: schließen", "m0": "Mit den Spieleinstellungen spielen", "m1": "Liste aktualisieren",
            "m2": "Tasten A und B tauschen", "m3": "Zum Schreibtisch", "m4": "Mac in den Ruhezustand", "m5": "Controller ausschalten und beenden",
            "m6": "Mods und Cheats", "mods": "Mods", "cheats": "Cheats", "noAddons": "Keine Mods oder Cheats für dieses Spiel", "nextStart": "Änderungen gelten beim nächsten Spielstart", "onOff": "A: ein / aus", "on": "Ein", "off": "Aus", "saveFailed": "Änderung konnte nicht gespeichert werden",
-           "m7": "Spieleinstellungen", "m8": "Spieler wechseln", "player": "Spieler %d", "players": "Wer spielt?", "minutes": "%d Min. gespielt", "hours": "%d Std. %d Min. gespielt", "basic": "Einstellungen", "advanced": "Weitere Einstellungen", "change": "◀ ▶: ändern", "choose": "◀ ▶ und A: wählen", "noSettings": "Für dieses Spiel gibt es hier keine Einstellungen", "needs": "braucht %@"],
+           "m7": "Spieleinstellungen", "m8": "Spieler wechseln", "player": "Spieler %d", "players": "Wer spielt?", "minutes": "%d Min. gespielt", "hours": "%d Std. %d Min. gespielt", "basic": "Einstellungen", "advanced": "Weitere Einstellungen", "change": "◀ ▶: ändern", "choose": "◀ ▶ und A: wählen", "noSettings": "Für dieses Spiel gibt es hier keine Einstellungen", "needs": "braucht %@",
+           "sound": "Ton", "display": "Fernsehbild", "pads": "Controller", "musicOn": "Hintergrundmusik: an", "musicOff": "Hintergrundmusik: aus", "volume": "Lautstärke", "noVolume": "Diese Ausgabe hat keine Lautstärkeregelung", "leaveAudio": "So lassen", "autoTV": "Der Fernseher, wenn verbunden", "addPad": "Controller hinzufügen", "searching": "Suche Controller…", "pairHelp": "Controller in den Kopplungsmodus bringen: DualShock 4, Share und PS halten; DualSense, Create und PS; Xbox, die Kopplungstaste; Switch Pro, die Sync-Taste", "pairing": "Koppeln…", "paired": "Gekoppelt: %@", "pairFailed": "%@ konnte nicht gekoppelt werden", "noneFound": "Kein Controller gefunden: erneut versuchen", "keepMode": "Sieht es gut aus? A behält es (%d s)", "reverted": "Zurück zum vorherigen Modus", "btOff": "Bluetooth ist aus", "current": "jetzt", "noTV": "Kein Fernseher oder Monitor verbunden", "volHint": "L1 R1", "choose1": "A: wählen"],
     "it": ["noGames": "Nessun gioco in Applicazioni", "connect": "Collega un controller", "play": "Gioca", "options": "Opzioni",
            "homeHint": "Tieni premuto nel gioco: torna qui", "close": "B: chiudi", "m0": "Gioca con le impostazioni del gioco", "m1": "Aggiorna l'elenco",
            "m2": "Scambia i pulsanti A e B", "m3": "Esci alla scrivania", "m4": "Metti il Mac in stop", "m5": "Spegni il controller ed esci",
            "m6": "Mod e trucchi", "mods": "Mod", "cheats": "Trucchi", "noAddons": "Nessuna mod o trucco per questo gioco", "nextStart": "Le modifiche valgono dal prossimo avvio del gioco", "onOff": "A: attiva / disattiva", "on": "Sì", "off": "No", "saveFailed": "Impossibile salvare la modifica",
-           "m7": "Impostazioni del gioco", "m8": "Cambia giocatore", "player": "Giocatore %d", "players": "Chi gioca?", "minutes": "%d min di gioco", "hours": "%d h %d min di gioco", "basic": "Impostazioni", "advanced": "Altre impostazioni", "change": "◀ ▶: cambia", "choose": "◀ ▶ e A: scegli", "noSettings": "Nessuna impostazione da cambiare qui", "needs": "richiede %@"],
+           "m7": "Impostazioni del gioco", "m8": "Cambia giocatore", "player": "Giocatore %d", "players": "Chi gioca?", "minutes": "%d min di gioco", "hours": "%d h %d min di gioco", "basic": "Impostazioni", "advanced": "Altre impostazioni", "change": "◀ ▶: cambia", "choose": "◀ ▶ e A: scegli", "noSettings": "Nessuna impostazione da cambiare qui", "needs": "richiede %@",
+           "sound": "Audio", "display": "Immagine della TV", "pads": "Controller", "musicOn": "Musica di sottofondo: sì", "musicOff": "Musica di sottofondo: no", "volume": "Volume", "noVolume": "Questa uscita non ha il controllo del volume", "leaveAudio": "Lascia com'è", "autoTV": "La TV quando è collegata", "addPad": "Aggiungi un controller", "searching": "Ricerca controller…", "pairHelp": "Metti il controller in abbinamento: DualShock 4, tieni Share e PS; DualSense, Crea e PS; Xbox, il tasto di abbinamento; Switch Pro, il tasto sync", "pairing": "Abbinamento…", "paired": "Abbinato: %@", "pairFailed": "Impossibile abbinare %@", "noneFound": "Nessun controller trovato: riprova", "keepMode": "Si vede bene? A per tenerlo (%d s)", "reverted": "Tornato alla modalità precedente", "btOff": "Il Bluetooth è spento", "current": "ora", "noTV": "Nessuna TV o monitor collegato", "volHint": "L1 R1", "choose1": "A: scegli"],
     "pt": ["noGames": "Nenhum jogo em Aplicativos", "connect": "Conecte um controle", "play": "Jogar", "options": "Opções",
            "homeHint": "Segure no jogo: voltar aqui", "close": "B: fechar", "m0": "Jogar com os ajustes do jogo", "m1": "Atualizar a lista",
            "m2": "Trocar os botões A e B", "m3": "Sair para a mesa", "m4": "Colocar o Mac em repouso", "m5": "Desligar o controle e sair",
            "m6": "Mods e truques", "mods": "Mods", "cheats": "Truques", "noAddons": "Nenhum mod ou truque para este jogo", "nextStart": "As mudanças valem na próxima vez que o jogo abrir", "onOff": "A: ligar / desligar", "on": "Sim", "off": "Não", "saveFailed": "Não foi possível salvar a mudança",
-           "m7": "Ajustes do jogo", "m8": "Trocar de jogador", "player": "Jogador %d", "players": "Quem vai jogar?", "minutes": "%d min jogados", "hours": "%d h %d min jogadas", "basic": "Ajustes", "advanced": "Mais ajustes", "change": "◀ ▶: mudar", "choose": "◀ ▶ e A: escolher", "noSettings": "Este jogo não tem ajustes para mudar aqui", "needs": "precisa de %@"],
+           "m7": "Ajustes do jogo", "m8": "Trocar de jogador", "player": "Jogador %d", "players": "Quem vai jogar?", "minutes": "%d min jogados", "hours": "%d h %d min jogadas", "basic": "Ajustes", "advanced": "Mais ajustes", "change": "◀ ▶: mudar", "choose": "◀ ▶ e A: escolher", "noSettings": "Este jogo não tem ajustes para mudar aqui", "needs": "precisa de %@",
+           "sound": "Som", "display": "Imagem da TV", "pads": "Controles", "musicOn": "Música de fundo: sim", "musicOff": "Música de fundo: não", "volume": "Volume", "noVolume": "Esta saída não permite mudar o volume", "leaveAudio": "Deixar como está", "autoTV": "A TV quando estiver ligada", "addPad": "Adicionar um controle", "searching": "Procurando controles…", "pairHelp": "Coloque o controle em modo de pareamento: DualShock 4, segure Share e PS; DualSense, Criar e PS; Xbox, o botão de parear; Switch Pro, o botão de sincronizar", "pairing": "Pareando…", "paired": "Pareado: %@", "pairFailed": "Não foi possível parear %@", "noneFound": "Nenhum controle encontrado: tente de novo", "keepMode": "Está bom? A para manter (%d s)", "reverted": "De volta ao modo anterior", "btOff": "O Bluetooth está desligado", "current": "agora", "noTV": "Nenhuma TV ou monitor ligado", "volHint": "L1 R1", "choose1": "A: escolher"],
 ]
 let lang: String = {
     let a = CommandLine.arguments
@@ -333,6 +342,151 @@ func playTimeText(_ secs: Double) -> String? {
     return m < 60 ? String(format: L("minutes"), m) : String(format: L("hours"), m / 60, m % 60)
 }
 
+// MARK: lists (sound, TV picture, controllers)
+enum ListKind { case sound, display, pads }
+struct ListItem { let id: String; let title: String; let detail: String; let checked: Bool }
+
+// MARK: sound outputs and volume
+func deviceUID(_ id: AudioDeviceID) -> String {
+    var a = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyDeviceUID, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+    var uid: Unmanaged<CFString>?, size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
+    guard AudioObjectGetPropertyData(id, &a, 0, nil, &size, &uid) == noErr else { return "" }
+    return (uid?.takeRetainedValue() as String?) ?? ""
+}
+func defaultOutput() -> AudioDeviceID {
+    var cur = AudioDeviceID(0), size = UInt32(MemoryLayout<AudioDeviceID>.size)
+    var a = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultOutputDevice, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+    AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &a, 0, nil, &size, &cur)
+    return cur
+}
+func setDefaultOutput(_ dev: AudioDeviceID) {
+    var id = dev
+    for sel in [kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDefaultSystemOutputDevice] {
+        var a = AudioObjectPropertyAddress(mSelector: sel, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+        AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject), &a, 0, nil, UInt32(MemoryLayout<AudioDeviceID>.size), &id)
+    }
+}
+var volumeAddress = AudioObjectPropertyAddress(mSelector: kAudioHardwareServiceDeviceProperty_VirtualMainVolume, mScope: kAudioDevicePropertyScopeOutput, mElement: kAudioObjectPropertyElementMain)
+func outputVolume() -> Float? {   // 0...1, nil when the output has no volume (an HDMI TV)
+    let dev = defaultOutput(); var v = Float32(0), size = UInt32(MemoryLayout<Float32>.size)
+    guard AudioObjectHasProperty(dev, &volumeAddress), AudioObjectGetPropertyData(dev, &volumeAddress, 0, nil, &size, &v) == noErr else { return nil }
+    return v
+}
+func setOutputVolume(_ v: Float) -> Bool {
+    let dev = defaultOutput(); var settable: DarwinBoolean = false
+    guard AudioObjectIsPropertySettable(dev, &volumeAddress, &settable) == noErr, settable.boolValue else { return false }
+    var x = Float32(min(max(v, 0), 1))
+    return AudioObjectSetPropertyData(dev, &volumeAddress, 0, nil, UInt32(MemoryLayout<Float32>.size), &x) == noErr
+}
+
+// MARK: TV picture modes
+func tvDisplay() -> CGDirectDisplayID? {
+    var n: UInt32 = 0; var ids = [CGDirectDisplayID](repeating: 0, count: 8)
+    CGGetOnlineDisplayList(8, &ids, &n)
+    return ids[0..<Int(n)].first { CGDisplayIsBuiltin($0) == 0 }
+}
+func modeKey(_ m: CGDisplayMode) -> String { "\(m.width)x\(m.height)@\(Int(m.refreshRate.rounded()))\(m.pixelWidth > m.width ? "h" : "")" }
+func modeTitle(_ m: CGDisplayMode) -> String { "\(m.width) × \(m.height) · \(Int(m.refreshRate.rounded())) Hz\(m.pixelWidth > m.width ? " · HiDPI" : "")" }
+func tvModes(_ d: CGDirectDisplayID) -> [CGDisplayMode] {
+    let all = CGDisplayCopyAllDisplayModes(d, [kCGDisplayShowDuplicateLowResolutionModes: true] as CFDictionary) as? [CGDisplayMode] ?? []
+    var seen = Set<String>(), out: [CGDisplayMode] = []
+    for m in all where m.isUsableForDesktopGUI() && m.refreshRate >= 23 && m.width >= 1280 {
+        let k = modeKey(m); if seen.insert(k).inserted { out.append(m) }
+    }
+    return out.sorted { ($0.width, Int($0.refreshRate), $0.pixelWidth) > ($1.width, Int($1.refreshRate), $1.pixelWidth) }
+}
+
+// MARK: pairing controllers over Bluetooth
+final class Pairer: NSObject, IOBluetoothDeviceInquiryDelegate, IOBluetoothDevicePairDelegate {
+    var inquiry: IOBluetoothDeviceInquiry?
+    var pair: IOBluetoothDevicePair?
+    var found: [IOBluetoothDevice] = []
+    var onChange: (() -> Void)?
+    var onDone: ((IOBluetoothDevice, Bool) -> Void)?
+    var searching = false
+    static func isPad(_ d: IOBluetoothDevice) -> Bool {
+        let n = (d.name ?? "").lowercased()
+        return (d.deviceClassMajor == 0x05 && [1, 2].contains(Int(d.deviceClassMinor) & 0x0F)) || n.contains("controller") || n.contains("dualsense") || n.contains("dualshock") || n.contains("joy-con")
+    }
+    func start() {
+        stop(); found = []; searching = true
+        inquiry = IOBluetoothDeviceInquiry(delegate: self); inquiry?.inquiryLength = 12; inquiry?.updateNewDeviceNames = true
+        inquiry?.start(); onChange?()
+    }
+    func stop() { inquiry?.stop(); inquiry = nil; searching = false }
+    func deviceInquiryDeviceFound(_ sender: IOBluetoothDeviceInquiry!, device: IOBluetoothDevice!) {
+        guard let device, Pairer.isPad(device), !found.contains(where: { $0.addressString == device.addressString }) else { return }
+        found.append(device); onChange?()
+    }
+    func deviceInquiryDeviceNameUpdated(_ sender: IOBluetoothDeviceInquiry!, device: IOBluetoothDevice!, devicesRemaining: UInt32) {
+        if let device, Pairer.isPad(device), !found.contains(where: { $0.addressString == device.addressString }) { found.append(device) }
+        onChange?()
+    }
+    func deviceInquiryComplete(_ sender: IOBluetoothDeviceInquiry!, error: IOReturn, aborted: Bool) { searching = false; onChange?() }
+    func pairWith(_ d: IOBluetoothDevice) {
+        stop()
+        pair = IOBluetoothDevicePair(device: d); pair?.delegate = self
+        if pair?.start() != kIOReturnSuccess { onDone?(d, false) }
+    }
+    func devicePairingFinished(_ sender: Any!, error: IOReturn) {
+        guard let d = pair?.device() else { return }
+        let ok = error == kIOReturnSuccess
+        if ok { _ = d.openConnection() }
+        onDone?(d, ok)
+    }
+}
+
+// MARK: background music
+// A soft pad made on the fly (no recording): four slow chords, each note a few sine partials with a slow swell, under a large reverb.
+final class Ambient {
+    let engine = AVAudioEngine()
+    var node: AVAudioSourceNode?
+    var playing = false
+    let rate = 44100.0
+    init() {
+        let chords: [[Double]] = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 62]]   // Cmaj7, Am7, Fmaj7, G6 (MIDI)
+        let freqs = chords.map { $0.map { 440 * pow(2, ($0 - 69) / 12) } }
+        var phases = [Double](repeating: 0, count: 8), t = 0.0
+        let rate = self.rate, chordLen = 9.0
+        let fmt = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 2)!
+        node = AVAudioSourceNode(format: fmt) { _, _, frames, abl -> OSStatus in
+            let bufs = UnsafeMutableAudioBufferListPointer(abl)
+            for f in 0..<Int(frames) {
+                let ci = Int(t / chordLen) % 4, local = t.truncatingRemainder(dividingBy: chordLen)
+                let env = min(local / 2.5, 1) * min((chordLen - local) / 2.5, 1)   // swell in and out
+                var v = 0.0
+                for (k, fr) in freqs[ci].enumerated() {
+                    phases[k] += fr / rate; if phases[k] > 1 { phases[k] -= 1 }
+                    phases[k + 4] += fr * 2.003 / rate; if phases[k + 4] > 1 { phases[k + 4] -= 1 }
+                    v += sin(2 * .pi * phases[k]) + 0.25 * sin(2 * .pi * phases[k + 4])
+                }
+                let x = Float(v * env * 0.018)
+                for b in bufs { b.mData!.assumingMemoryBound(to: Float.self)[f] = x }
+                t += 1 / rate
+            }
+            return noErr
+        }
+        let rev = AVAudioUnitReverb(); rev.loadFactoryPreset(.largeHall2); rev.wetDryMix = 55
+        engine.attach(node!); engine.attach(rev)
+        engine.connect(node!, to: rev, format: fmt); engine.connect(rev, to: engine.mainMixerNode, format: fmt)
+        NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+            guard let self, self.playing else { return }
+            try? self.engine.start()   // the output moved (the TV, AirPods): carry on there
+        }
+    }
+    func play() { guard !playing else { return }; playing = true; engine.mainMixerNode.outputVolume = 1; try? engine.start() }
+    func stop() { guard playing else { return }; playing = false; engine.pause() }
+}
+
+// The selected game's cover, blurred, for the background: made once per cover, small, then drawn large
+func blurredBackdrop(_ img: NSImage) -> NSImage? {
+    var r = NSRect(x: 0, y: 0, width: 160, height: 160)
+    guard let cg = img.cgImage(forProposedRect: &r, context: nil, hints: nil) else { return nil }
+    let ci = CIImage(cgImage: cg).clampedToExtent().applyingGaussianBlur(sigma: 9).cropped(to: CIImage(cgImage: cg).extent)
+    guard let out = CIContext().createCGImage(ci, from: ci.extent) else { return nil }
+    return NSImage(cgImage: out, size: NSSize(width: 160, height: 160))
+}
+
 final class Model: ObservableObject {
     @Published var games: [Game] = []
     @Published var sel = 0
@@ -356,13 +510,27 @@ final class Model: ObservableObject {
     @Published var playersOpen = false    // who is playing
     @Published var playersSel = 0
     @Published var player = UserDefaults.standard.integer(forKey: "player") { didSet { UserDefaults.standard.set(player, forKey: "player") } }
+    @Published var listOpen: ListKind?    // sound, TV picture or controllers
+    @Published var listItems: [ListItem] = []
+    @Published var listSel = 0
+    @Published var listNote: String?
+    @Published var volume: Float?         // shown for a moment after L1 / R1
+    @Published var volumeShown = false
+    @Published var volumeFixed = false    // the output has no volume control
+    var backdrops: [String: NSImage] = [:]
+    func backdrop(_ g: Game) -> NSImage? {
+        if let b = backdrops[g.id] { return b }
+        let b = blurredBackdrop(g.icon); backdrops[g.id] = b; return b
+    }
     @Published var padBattery: Int?       // the controller's battery, when it reports one
     @Published var padCharging = false
     var playTime: [String: Double] {
         get { UserDefaults.standard.dictionary(forKey: "playTime") as? [String: Double] ?? [:] }
         set { UserDefaults.standard.set(newValue, forKey: "playTime") }
     }
-    let menuItems = ["m7", "m6", "m8", "m0", "m1", "m2", "m3", "m5", "m4"].map { L($0) }   // the order on screen
+    var musicOn: Bool { UserDefaults.standard.bool(forKey: "music") }
+    var menuKeys: [String] { ["m7", "m6", "m8", "sound", "display", "pads", musicOn ? "musicOn" : "musicOff", "m0", "m1", "m2", "m3", "m5", "m4"] }   // the order on screen
+    var menuItems: [String] { menuKeys.map { L($0) } }
 
     var lastPlayed: [String: Double] {
         get { UserDefaults.standard.dictionary(forKey: "lastPlayed") as? [String: Double] ?? [:] }
@@ -414,6 +582,14 @@ struct HomeView: View {
             let H = geo.size.height, tile = H * 0.30
             ZStack {
                 LinearGradient(colors: [Color(white: 0.20), Color(white: 0.13)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+                if m.games.indices.contains(m.sel), let b = m.backdrop(m.games[m.sel]) {   // the selected game's cover, blurred, fading from one to the next
+                    Image(nsImage: b).resizable().interpolation(.medium).scaledToFill()
+                        .frame(width: geo.size.width, height: geo.size.height).clipped()
+                        .opacity(m.revealed ? 0.42 : 0)
+                        .overlay(LinearGradient(colors: [.black.opacity(0.35), .black.opacity(0.15), .black.opacity(0.55)], startPoint: .top, endPoint: .bottom))
+                        .id(m.games[m.sel].id).transition(.opacity)
+                        .ignoresSafeArea()
+                }
                 VStack(spacing: 0) {
                     topBar(H)
                         .opacity(m.revealed ? 1 : 0).offset(y: m.revealed ? 0 : -H * 0.04)
@@ -452,11 +628,16 @@ struct HomeView: View {
                 if m.addonsOpen { addonsView(H).transition(.opacity) }
                 if m.settingsOpen { settingsView(H).transition(.opacity) }
                 if m.playersOpen { playersView(H).transition(.opacity) }
+                if m.listOpen != nil { listView(H).transition(.opacity) }
+                if m.volumeShown { volumeView(H).transition(.opacity) }
             }
+            .animation(.easeOut(duration: 0.35), value: m.sel)
             .animation(.easeOut(duration: 0.2), value: m.menuOpen)
             .animation(.easeOut(duration: 0.2), value: m.addonsOpen)
             .animation(.easeOut(duration: 0.2), value: m.settingsOpen)
             .animation(.easeOut(duration: 0.2), value: m.playersOpen)
+            .animation(.easeOut(duration: 0.2), value: m.listOpen)
+            .animation(.easeOut(duration: 0.2), value: m.volumeShown)
             .animation(.easeIn(duration: 0.45), value: m.logo)
             .animation(.easeOut(duration: 0.25), value: m.launching?.id)
         }
@@ -540,6 +721,7 @@ struct HomeView: View {
                 hint("a.circle.fill", L("play"), H)
                 hint("x.circle.fill", L("basic"), H)
                 hint("y.circle.fill", L("m6"), H)
+                hint("speaker.wave.2.fill", L("volHint"), H)
                 hint("plus.circle.fill", L("options"), H)
                 hint("house.circle.fill", L("homeHint"), H)
             }
@@ -564,12 +746,22 @@ struct HomeView: View {
             Color.black.opacity(0.6).ignoresSafeArea()
             VStack(alignment: .leading, spacing: H * 0.012) {
                 Text(L("options")).font(font(H * 0.04, .bold)).foregroundColor(.white).padding(.bottom, H * 0.01)
-                ForEach(m.menuItems.indices, id: \.self) { i in
-                    Text(m.menuItems[i]).font(font(H * 0.03)).foregroundColor(.white)
-                        .padding(.horizontal, H * 0.025).padding(.vertical, H * 0.014)
-                        .frame(width: H * 0.75, alignment: .leading)
+                let items = m.menuItems
+                let rows = ForEach(items.indices, id: \.self) { i in
+                    Text(items[i]).font(font(H * 0.03)).foregroundColor(.white)
+                        .padding(.horizontal, H * 0.025).padding(.vertical, H * 0.012)
+                        .frame(width: H * 0.8, alignment: .leading)
                         .background(RoundedRectangle(cornerRadius: H * 0.012).fill(i == m.menuSel ? cyan.opacity(0.22) : .clear))
                         .overlay(RoundedRectangle(cornerRadius: H * 0.012).stroke(i == m.menuSel ? cyan : .clear, lineWidth: H * 0.004))
+                        .id(i)
+                }
+                if snapshot { VStack(alignment: .leading, spacing: H * 0.004) { rows } }
+                else {
+                    ScrollViewReader { proxy in
+                        ScrollView(.vertical, showsIndicators: false) { VStack(alignment: .leading, spacing: H * 0.004) { rows } }
+                            .frame(height: min(CGFloat(items.count) * H * 0.072, H * 0.66))
+                            .onChange(of: m.menuSel) { _, new in withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(new, anchor: .center) } }
+                    }
                 }
                 Text(L("close")).font(font(H * 0.022)).foregroundColor(.gray).padding(.top, H * 0.01)
             }
@@ -722,6 +914,67 @@ struct HomeView: View {
         }
     }
 
+    // Sound outputs, TV picture modes or controllers: one choice per row
+    func listView(_ H: CGFloat) -> some View {
+        let title = m.listOpen == .sound ? L("sound") : m.listOpen == .display ? L("display") : L("pads")
+        return panel(H) {
+            HStack(spacing: H * 0.02) {
+                Image(systemName: m.listOpen == .sound ? "speaker.wave.2.fill" : m.listOpen == .display ? "tv.fill" : "gamecontroller.fill")
+                    .font(.system(size: H * 0.045)).foregroundColor(cyan)
+                Text(title).font(font(H * 0.04, .bold)).foregroundColor(.white)
+            }
+            .padding(.bottom, H * 0.01)
+            if m.listItems.isEmpty {
+                Text(m.listOpen == .display ? L("noTV") : " ").font(font(H * 0.028)).foregroundColor(.gray).frame(width: H * 1.05, alignment: .leading)
+            } else {
+                let rows = ForEach(Array(m.listItems.enumerated()), id: \.offset) { i, it in
+                    let on = i == m.listSel
+                    HStack(spacing: H * 0.02) {
+                        Image(systemName: it.id == "add" ? "plus.circle.fill" : it.checked ? "checkmark.circle.fill" : "circle").font(.system(size: H * 0.026)).foregroundColor(it.checked || it.id == "add" ? cyan : Color(white: 0.45))
+                        Text(it.title).font(font(H * 0.027)).foregroundColor(.white).lineLimit(1)
+                        Spacer(minLength: H * 0.02)
+                        Text(it.detail).font(font(H * 0.023)).foregroundColor(Color(white: 0.7)).lineLimit(1)
+                    }
+                    .padding(.horizontal, H * 0.025).padding(.vertical, H * 0.011)
+                    .frame(width: H * 1.05, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: H * 0.012).fill(on ? cyan.opacity(0.22) : .clear))
+                    .overlay(RoundedRectangle(cornerRadius: H * 0.012).stroke(on ? cyan : .clear, lineWidth: H * 0.004))
+                    .id(i)
+                }
+                if snapshot { VStack(alignment: .leading, spacing: H * 0.006) { rows } }
+                else {
+                    ScrollViewReader { proxy in
+                        ScrollView(.vertical, showsIndicators: false) { VStack(alignment: .leading, spacing: H * 0.006) { rows } }
+                            .frame(height: min(CGFloat(m.listItems.count) * H * 0.072, H * 0.55))
+                            .onChange(of: m.listSel) { _, new in withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(new, anchor: .center) } }
+                    }
+                }
+            }
+            if let n = m.listNote { Text(n).font(font(H * 0.023)).foregroundColor(.orange).frame(width: H * 1.05, alignment: .leading).fixedSize(horizontal: false, vertical: true).padding(.top, H * 0.01) }
+            HStack(spacing: H * 0.03) { Text(L("choose1")); Text(L("close")) }.font(font(H * 0.022)).foregroundColor(.gray).padding(.top, H * 0.005)
+        }
+    }
+
+    func volumeView(_ H: CGFloat) -> some View {
+        VStack {
+            HStack(spacing: H * 0.02) {
+                Image(systemName: m.volumeFixed ? "speaker.slash.fill" : (m.volume ?? 0) < 0.01 ? "speaker.fill" : (m.volume ?? 0) < 0.5 ? "speaker.wave.1.fill" : "speaker.wave.3.fill")
+                    .font(.system(size: H * 0.035)).frame(width: H * 0.05)
+                if m.volumeFixed { Text(L("noVolume")).font(font(H * 0.024)) }
+                else {
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color.white.opacity(0.2)).frame(width: H * 0.4, height: H * 0.014)
+                        Capsule().fill(cyan).frame(width: H * 0.4 * CGFloat(m.volume ?? 0), height: H * 0.014)
+                    }
+                }
+            }
+            .foregroundColor(.white).padding(.horizontal, H * 0.03).padding(.vertical, H * 0.02)
+            .background(Capsule().fill(Color(white: 0.15).opacity(0.92)))
+            .padding(.top, H * 0.12)
+            Spacer()
+        }
+    }
+
     func addonRow(_ a: Addon, _ i: Int, _ H: CGFloat) -> some View {
         let on = i == m.addonsSel
         let header = i == 0 || m.addons[i - 1].kind != a.kind
@@ -791,6 +1044,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var lastDir = 0, dirSince = Date.distantPast, lastRepeat = Date.distantPast
     var prevA = false, prevB = false, prevMenu = false, prevY = false, prevX = false, prevView = false
     var sessions: [String: Date] = [:]   // games running now, since when (for the time played)
+    var prevL1 = false, prevR1 = false, volSince = Date.distantPast, volRepeat = Date.distantPast, volHideAt = Date.distantPast
+    lazy var ambient = Ambient()
+    let pairer = Pairer()
+    var pairingMode = false
+    var pendingMode: (CGDirectDisplayID, CGDisplayMode, Date)?   // a TV mode just chosen: the one before it comes back unless A keeps it
     var homeSince: Date?, homeDone = false, prevHome = false
     var quietUntil = Date.distantPast   // a controller turned off from here may connect again for a moment: no coming up for it
     var hadController = false, lastCheck = Date.distantPast, prevWake = false
@@ -895,6 +1153,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         setCursorHidden(true)
         log("shown")
+        updateMusic()
         routeAudioToTV()
         if !askedAccess {   // closing notification banners needs Accessibility: macOS asks once (System Settings › Privacy & Security › Accessibility)
             askedAccess = true
@@ -970,7 +1229,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard pref != "off" else { return }
         audioQueue.async { [weak self] in
             let mine = pref == "mac" ? [kAudioDeviceTransportTypeBuiltIn] : [kAudioDeviceTransportTypeHDMI, kAudioDeviceTransportTypeDisplayPort]
-            guard let tv = outputDevices().first(where: { mine.contains($0.2) }) else { return }
+            // "uid:<device>": one output chosen in the Sound list (the Mac's speakers, the TV, AirPods...), when it is there
+            let pick = pref.hasPrefix("uid:") ? outputDevices().first(where: { deviceUID($0.0) == String(pref.dropFirst(4)) }) : outputDevices().first(where: { mine.contains($0.2) })
+            guard let tv = pick else { return }
             let sys = AudioObjectID(kAudioObjectSystemObject)
             var cur = AudioDeviceID(0), size = UInt32(MemoryLayout<AudioDeviceID>.size)
             var da = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultOutputDevice, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
@@ -1004,6 +1265,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func hide() {
         log("hidden")
+        ambient.stop()
         setCursorHidden(false)
         NSApp.presentationOptions = []
         window.orderOut(nil)
@@ -1069,6 +1331,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !settings && g.id.hasPrefix(gamePrefix) { setSettingsWindow(g.id, shown: false) }   // straight into the game with its saved settings
         var lp = m.lastPlayed; lp[g.id] = Date().timeIntervalSince1970; m.lastPlayed = lp
         running = g.id; m.launching = g; m.menuOpen = false
+        ambient.stop()
         sound("Pop")
         let cfg = NSWorkspace.OpenConfiguration(); cfg.activates = true
         if let save = saveFolder(g, player: m.player) {   // players 2 to 4: their own save folder, which the launcher keeps over its own
@@ -1119,6 +1382,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             m.now = now
             if Int(now.timeIntervalSince1970) % 30 == 0 { m.readBattery() }
             if Int(now.timeIntervalSince1970) % 10 == 0 { readPadBattery(GCController.controllers().first(where: { $0.extendedGamepad != nil })) }
+            if m.volumeShown, now > volHideAt { m.volumeShown = false }
+            if let p = pendingMode {   // the TV mode just chosen: counting down to the one before
+                let left = Int(p.2.timeIntervalSince(now).rounded(.up))
+                if left <= 0 { revertMode() } else { m.listNote = String(format: L("keepMode"), left) }
+            }
+            if m.listOpen == .pads, !pairingMode, Int(now.timeIntervalSince1970) % 3 == 0 { refreshList() }
         }
         // A controller that has appeared since the last look (once a second): as the connect notification, which a controller turned off
         // and on again does not always bring
@@ -1161,6 +1430,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if menu && !prevMenu { toggleMenu() }
         if yb && !prevY { openAddons() }
         if xb && !prevX { openSettings() }
+        let l1 = pad.leftShoulder.isPressed, r1 = pad.rightShoulder.isPressed   // the volume, held to keep going
+        if (l1 && !prevL1) || (r1 && !prevR1) { volSince = now; volRepeat = now; changeVolume(r1 ? 1 : -1) }
+        else if l1 || r1, now.timeIntervalSince(volSince) > 0.4, now.timeIntervalSince(volRepeat) > 0.12 { volRepeat = now; changeVolume(r1 ? 1 : -1) }
+        prevL1 = l1; prevR1 = r1
         if view && !prevView { openPlayers() }
     }
 
@@ -1172,7 +1445,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case 126: move(2)
         case 125: move(-2)
         case 36, 76: confirm()
-        case 53: if m.menuOpen || m.addonsOpen || m.settingsOpen || m.playersOpen { back() } else { hide() }
+        case 53: if m.menuOpen || anyPanel { back() } else { hide() }
+        case 27: changeVolume(-1)   // -
+        case 24: changeVolume(1)    // =
         case 48: toggleMenu()
         case 16: openAddons()   // Y
         case 7: openSettings()  // X
@@ -1182,6 +1457,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func move(_ dir: Int) {   // 1 right, -1 left, 2 up, -2 down
+        if m.listOpen != nil {
+            guard abs(dir) == 2, !m.listItems.isEmpty else { return }
+            let n = min(max(m.listSel + (dir > 0 ? -1 : 1), 0), m.listItems.count - 1)
+            if n != m.listSel { m.listSel = n; sound("Tink") }
+            return
+        }
         if m.settingsOpen {
             guard !m.settings.isEmpty else { return }
             if abs(dir) == 2 {
@@ -1214,6 +1495,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func confirm() {
+        if m.listOpen != nil { listConfirm(); return }
         if m.settingsOpen { changeSetting(1); return }
         if m.playersOpen { m.player = m.playersSel; m.playersOpen = false; sound("Pop"); log("player: \(playerName(m.player))"); return }
         if m.addonsOpen { toggleAddon(); return }
@@ -1222,11 +1504,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func back() {
-        if m.settingsOpen { m.settingsOpen = false } else if m.playersOpen { m.playersOpen = false }
+        if m.listOpen != nil { if pairingMode { pairingMode = false; pairer.stop(); m.listNote = nil; refreshList() } else { m.listOpen = nil } }
+        else if m.settingsOpen { m.settingsOpen = false } else if m.playersOpen { m.playersOpen = false }
         else if m.addonsOpen { m.addonsOpen = false } else if m.menuOpen { m.menuOpen = false }
     }
 
-    var anyPanel: Bool { m.addonsOpen || m.settingsOpen || m.playersOpen }
+    var anyPanel: Bool { m.addonsOpen || m.settingsOpen || m.playersOpen || m.listOpen != nil }
 
     func openSettings() {
         guard !anyPanel, m.games.indices.contains(m.sel) else { return }
@@ -1238,6 +1521,117 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard m.settings.indices.contains(m.settingsSel), m.games.indices.contains(m.sel), let gs = GameSettings(m.games[m.sel]) else { return }
         var st = m.settings[m.settingsSel]; gs.step(&st, dir); m.settings[m.settingsSel] = st
         sound("Tink"); log("\(m.games[m.sel].name): \(st.env) = \(st.value)")
+    }
+
+    // MARK: sound, volume, TV picture, controllers
+
+    func updateMusic() {
+        if m.musicOn && window.isVisible && running == nil { ambient.play() } else { ambient.stop() }
+    }
+
+    func changeVolume(_ dir: Int) {
+        guard window.isVisible, running == nil else { return }
+        if let v = outputVolume() {
+            let n = (min(max(v + Float(dir) * 0.0625, 0), 1) * 16).rounded() / 16
+            m.volumeFixed = !setOutputVolume(n); m.volume = outputVolume() ?? n
+            if !m.volumeFixed { sound("Tink") }
+        } else { m.volumeFixed = true }
+        m.volumeShown = true; volHideAt = Date().addingTimeInterval(1.5)
+    }
+
+    func openList(_ k: ListKind) {
+        guard !anyPanel else { return }
+        pairingMode = false; m.listNote = nil; m.listOpen = k; refreshList()
+        m.listSel = m.listItems.firstIndex(where: \.checked) ?? 0
+        sound("Tink")
+    }
+
+    func refreshList() {
+        guard let k = m.listOpen else { return }
+        var items: [ListItem] = []
+        switch k {
+        case .sound:
+            let pref = UserDefaults.standard.string(forKey: "audioOutput") ?? "tv", cur = defaultOutput()
+            items.append(ListItem(id: "tv", title: L("autoTV"), detail: "", checked: pref == "tv"))
+            for d in outputDevices() {
+                let uid = deviceUID(d.0)
+                let chosen = pref == "uid:" + uid || (pref == "mac" && d.2 == kAudioDeviceTransportTypeBuiltIn)
+                items.append(ListItem(id: "uid:" + uid, title: d.1, detail: d.0 == cur ? L("current") : "", checked: chosen))
+            }
+            items.append(ListItem(id: "off", title: L("leaveAudio"), detail: "", checked: pref == "off"))
+        case .display:
+            if let d = tvDisplay() {
+                let cur = CGDisplayCopyDisplayMode(d).map(modeKey) ?? ""
+                items = tvModes(d).prefix(30).map { ListItem(id: modeKey($0), title: modeTitle($0), detail: modeKey($0) == cur ? L("current") : "", checked: modeKey($0) == cur) }
+            }
+        case .pads:
+            if pairingMode {
+                items = pairer.found.map { ListItem(id: "bt:" + ($0.addressString ?? ""), title: $0.name ?? $0.addressString ?? "?", detail: $0.isPaired() ? "✓" : "", checked: false) }
+                m.listNote = L("pairHelp") + "\n" + (pairer.searching ? L("searching") : pairer.found.isEmpty ? L("noneFound") : "")
+            } else {
+                for (i, c) in GCController.controllers().filter({ $0.extendedGamepad != nil }).enumerated() {
+                    let b = c.battery.flatMap { $0.batteryState == .unknown && $0.batteryLevel == 0 ? nil : Int(($0.batteryLevel * 100).rounded()) }
+                    items.append(ListItem(id: "pad:\(i)", title: c.vendorName ?? c.productCategory, detail: b.map { "\($0)%" } ?? "", checked: true))
+                }
+                items.append(ListItem(id: "add", title: L("addPad"), detail: "", checked: false))
+            }
+        }
+        m.listItems = items
+        if m.listSel >= items.count { m.listSel = max(0, items.count - 1) }
+    }
+
+    func listConfirm() {
+        guard let k = m.listOpen, m.listItems.indices.contains(m.listSel) else { return }
+        let it = m.listItems[m.listSel]
+        switch k {
+        case .sound:
+            UserDefaults.standard.set(it.id, forKey: "audioOutput")
+            log("sound output: \(it.title)")
+            if it.id != "off" { routeAudioToTV() }
+            sound("Pop")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in self?.refreshList() }
+            refreshList()
+        case .display:
+            if pendingMode != nil { pendingMode = nil; m.listNote = nil; sound("Pop"); log("TV mode kept"); return }   // A keeps the mode just chosen
+            guard let d = tvDisplay(), let cur = CGDisplayCopyDisplayMode(d), let want = tvModes(d).first(where: { modeKey($0) == it.id }), modeKey(cur) != it.id else { return }
+            var cfg: CGDisplayConfigRef?
+            CGBeginDisplayConfiguration(&cfg); CGConfigureDisplayWithDisplayMode(cfg, d, want, nil)
+            let r = CGCompleteDisplayConfiguration(cfg, .permanently)
+            log("TV mode \(modeTitle(want)): \(r == .success ? "set" : "failed \(r.rawValue)")")
+            if r == .success { pendingMode = (d, cur, Date().addingTimeInterval(15)); m.listNote = String(format: L("keepMode"), 15) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.place(); self?.refreshList() }
+        case .pads:
+            if it.id == "add" { startPairing(); return }
+            if it.id.hasPrefix("bt:"), let dev = pairer.found.first(where: { "bt:" + ($0.addressString ?? "") == it.id }) {
+                m.listNote = L("pairing"); log("pairing \(dev.name ?? "?")"); pairer.pairWith(dev)
+            }
+        }
+    }
+
+    func revertMode() {
+        guard let p = pendingMode else { return }
+        pendingMode = nil
+        var cfg: CGDisplayConfigRef?
+        CGBeginDisplayConfiguration(&cfg); CGConfigureDisplayWithDisplayMode(cfg, p.0, p.1, nil); CGCompleteDisplayConfiguration(cfg, .permanently)
+        m.listNote = L("reverted"); log("TV mode back to \(modeTitle(p.1))")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.place(); self?.refreshList() }
+    }
+
+    func startPairing() {
+        guard IOBluetoothHostController.default()?.powerState == kBluetoothHCIPowerStateON else { m.listNote = L("btOff"); return }
+        pairingMode = true; m.listSel = 0
+        pairer.onChange = { [weak self] in DispatchQueue.main.async { self?.refreshList() } }
+        pairer.onDone = { [weak self] d, ok in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.log("pairing \(d.name ?? "?"): \(ok ? "done" : "failed")")
+                self.pairingMode = false; self.refreshList()
+                self.m.listNote = String(format: L(ok ? "paired" : "pairFailed"), d.name ?? "?")
+                self.sound(ok ? "Glass" : "Basso")
+            }
+        }
+        pairer.start(); refreshList()
+        log("looking for controllers to pair")
     }
 
     func openPlayers() {
@@ -1281,16 +1675,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func toggleMenu() { guard !anyPanel else { return }; m.menuSel = 0; m.menuOpen.toggle() }
 
     func menuAction(_ i: Int) {
-        switch i {
-        case 0: m.menuOpen = false; openSettings()
-        case 1: m.menuOpen = false; openAddons()
-        case 2: m.menuOpen = false; openPlayers()
-        case 3: if m.games.indices.contains(m.sel) { launch(m.games[m.sel], settings: true) }
-        case 4: m.scan(); m.menuOpen = false
-        case 5: UserDefaults.standard.set(!UserDefaults.standard.bool(forKey: "swapAB"), forKey: "swapAB"); m.menuOpen = false
-        case 6: m.menuOpen = false; hide()
-        case 7: m.menuOpen = false; turnOffController(); hide()
-        case 8:
+        guard m.menuKeys.indices.contains(i) else { return }
+        switch m.menuKeys[i] {
+        case "m7": m.menuOpen = false; openSettings()
+        case "m6": m.menuOpen = false; openAddons()
+        case "m8": m.menuOpen = false; openPlayers()
+        case "sound": m.menuOpen = false; openList(.sound)
+        case "display": m.menuOpen = false; openList(.display)
+        case "pads": m.menuOpen = false; openList(.pads)
+        case "musicOn", "musicOff": UserDefaults.standard.set(!m.musicOn, forKey: "music"); m.menuOpen = false; updateMusic()
+        case "m0": if m.games.indices.contains(m.sel) { launch(m.games[m.sel], settings: true) }
+        case "m1": m.scan(); m.menuOpen = false
+        case "m2": UserDefaults.standard.set(!UserDefaults.standard.bool(forKey: "swapAB"), forKey: "swapAB"); m.menuOpen = false
+        case "m3": m.menuOpen = false; hide()
+        case "m5": m.menuOpen = false; turnOffController(); hide()
+        case "m4":
             m.menuOpen = false; turnOffController(); hide()
             let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/bin/pmset"); p.arguments = ["sleepnow"]; try? p.run()
         default: break
@@ -1325,6 +1724,12 @@ if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLi
         m.sel = k; m.settings = GameSettings(m.games[k])?.load() ?? []; m.settingsSel = 0; m.settingsOpen = true
     }
     if CommandLine.arguments.contains("--players") { m.playersOpen = true; m.playersSel = 1 }
+    if let j = CommandLine.arguments.firstIndex(of: "--list"), j + 1 < CommandLine.arguments.count {
+        let d = AppDelegate(); d.m.games = m.games; d.m.sel = m.sel
+        d.m.listOpen = ["sound": .sound, "display": .display, "pads": .pads][CommandLine.arguments[j + 1]] ?? .sound
+        d.refreshList(); m.listOpen = d.m.listOpen; m.listItems = d.m.listItems; m.listSel = 1
+    }
+    if CommandLine.arguments.contains("--volume") { m.volume = 0.6; m.volumeShown = true }
     m.padBattery = 80
     let r = ImageRenderer(content: HomeView(m: m, snapshot: true).frame(width: 1920, height: 1080).environment(\.colorScheme, .dark))
     r.scale = 1
