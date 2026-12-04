@@ -2,6 +2,8 @@
 
 **Console** is a home screen for the games you built with [nxnative](https://github.com/seedds/nxnative). It shows them as a row of covers, like a console's home screen, and you drive it with a game controller. Plug the Mac into the TV, turn on the controller, pick a game.
 
+![Console in action: the controller turns on, Console comes up, a game starts, HOME brings it back](docs/demo.gif)
+
 ![Home screen](docs/home.png)
 
 ## What it does
